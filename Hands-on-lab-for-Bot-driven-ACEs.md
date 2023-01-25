@@ -60,3 +60,73 @@ GetCardView:
 	}]
 }
 
+templateType: Which template you would like card data rendered as.  Can be any of “ImageCardView”, “PrimaryTextCardView” or “BasicCardView”
+primaryText: Text that will show up in your card view
+actionButtons: Buttons that will show up based on your template
+
+You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension)
+When you make these changes you should see a cardview card rendered as follows:
+![image](https://user-images.githubusercontent.com/16929083/214687981-acca4699-ac44-4c5b-ba8c-3b5c0e866c87.png)
+
+GetQuickView:
+Your quick view data should be returned as follows:
+{
+  data: {
+    title: "Bot Quick View",
+    description: "Descript for Bot Quick View"
+  },
+  template: {
+    $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+    type: "AdaptiveCard",
+    version: "1.2",
+    body: [
+      {
+        type: "Container",
+        separator: true,
+        items: [
+          {
+            type: "TextBlock",
+            text: "Benefits of Bot Aces",
+            color: "dark",
+            weight: "Bolder",
+            size: "large",
+            wrap: true,
+            maxLines: 1,
+            spacing: "None"
+          },
+          {
+            type: "TextBlock",
+            text: "When a Bot powers an Ace it allows you to customize the content of an Ace without deploying a new package, learning about the SPFX toolchain, or having to deploy updates to your customer sites.",
+            color: "dark",
+            wrap: true,
+            size: "medium",
+            maxLines: 5,
+            spacing: "None"
+          }
+        ]
+      }
+    ]
+  },
+  viewId: "",
+  viewStackSize: 1
+}
+
+After doing this you will see your quick view will render as follows:
+![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)
+
+Create and deploy your package
+In order to deploy a bot driven ace a teams package must be deployed to the app catalog.  The teams package must have a “bots” node conforming as follows:
+    "bots": [
+         {
+		"scopes": [
+			"Viva Connections"
+		],
+		"botId": "a1de36bb-9e9e-4b8e-81f8-853c3bba483f"
+	}
+     ]
+
+The “botId” is the Microsoft App ID of the bot from portal.azure.com.
+The title of your app will show up in the picker when adding ACEs to a dashboard.
+
+After you have created your package, zipped it, you can upload the App Catalog.  Deploy it tenant wide and then go modify a dashboard and try adding it.  It will show up in the picker for adding new cards.
+
