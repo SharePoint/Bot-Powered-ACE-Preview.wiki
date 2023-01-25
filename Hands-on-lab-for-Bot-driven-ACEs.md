@@ -61,11 +61,11 @@ The take away from this snippet of code is that GetCardView() and GetQuickView()
                 }]
         }
 
-templateType: Which template you would like card data rendered as.  Can be any of “ImageCardView”, “PrimaryTextCardView” or “BasicCardView”
+**templateType**: Which template you would like card data rendered as.  Can be any of “ImageCardView”, “PrimaryTextCardView” or “BasicCardView”
 
-primaryText: Text that will show up in your card view
+**primaryText**: Text that will show up in your card view
 
-actionButtons: Buttons that will show up based on your template
+**actionButtons**: Buttons that will show up based on your template
 
 You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension)
 When you make these changes you should see a cardview card rendered as follows:
