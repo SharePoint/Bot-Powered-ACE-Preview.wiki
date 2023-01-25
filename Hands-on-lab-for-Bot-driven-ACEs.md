@@ -50,16 +50,16 @@ After that, you will just need to override the following function:
 
 The take away from this snippet of code is that GetCardView() and GetQuickView() will be called.  You will have to write functions that render your cards and quickviews in the Bot driven ace.  What you return is what will get rendered in your ACE.  The functions should return data like below:
 ### GetCardView:
-{
-	templateType: "PrimaryTextCardView",
-	primaryText: "My Bot Demo",
-	actionButtons: [{
-		id: "buttonId",
-		type: "Action.Submit",
-		title: "Button label"
-		data: { _internalQuickViewId: "quickViewId" }
-	}]
-}
+        {
+                templateType: "PrimaryTextCardView",
+                primaryText: "My Bot Demo",
+                actionButtons: [{
+                        id: "buttonId",
+                        type: "Action.Submit",
+                        title: "Button label"
+                        data: { _internalQuickViewId: "quickViewId" }
+                }]
+        }
 
 templateType: Which template you would like card data rendered as.  Can be any of “ImageCardView”, “PrimaryTextCardView” or “BasicCardView”
 primaryText: Text that will show up in your card view
