@@ -75,6 +75,7 @@ When you make these changes you should see a cardview card rendered as follows:
 
 ### GetQuickView:
 Your quick view data should be returned as follows:
+
         {
                 data: {
                         title: "Bot Quick View",
