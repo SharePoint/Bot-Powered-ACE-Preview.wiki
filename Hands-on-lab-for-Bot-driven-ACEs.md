@@ -3,7 +3,8 @@ Bot driven adaptive card extensions are a new feature geared towards developers 
 
 ## Machine setup
 Currently, the code available for Bot driven aces is only available on our dogfood environment.  In order to use this feature, you must modify the DNS entry for securebroker.sharepointonline.com.  To do this, run the following command in a command prompt (NOTE: This should only be done on a test machine. If this is not a test machine, ensure you remove this when done with the HOL):
-nslookup 82179-ipv4v6.farm.msit.aa-rt.sharepoint.com
+
+        nslookup 82179-ipv4v6.farm.msit.aa-rt.sharepoint.com
 
 That will give you an IP address for securebroker.sharepointonline.com.  On a Windows machine, update your hosts file (C:\Windows\System32\drivers\etc) to include this:
 ![image](https://user-images.githubusercontent.com/16929083/214672864-b3a905d6-237b-4023-abb5-26d8341bce84.png)
