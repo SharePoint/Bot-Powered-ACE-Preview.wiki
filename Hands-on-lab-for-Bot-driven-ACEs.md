@@ -18,6 +18,45 @@ In order to allow SharePoint to call your bot, instead of registering the channe
 Go to your resource:
 Select Channels in the left navigation:
 ![image](https://user-images.githubusercontent.com/16929083/214686603-1f8e8a60-c8ae-4df7-953a-1cfb7c0dd6e2.png)
+Add the Microsoft 365 Extensions (Preview) channel.
+After that, you will just need to override the following function:
+protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
+        {
+            JObject activityObject = turnContext.Activity.Value as JObject;
+            if (activityObject != null)
+            {
+                string activityValue = (string)((JValue)activityObject.Property("activity").Value).Value;
+                if (activityValue == "cardView")
+                {
+                    return Task.FromResult(GetCardView());
+                }
+                else if (activityValue == "quickView")
+                {
+                    return Task.FromResult(GetQuickView());
+                }
+            }
 
+            // Return empty for now;
+            return Task.FromResult(new TaskModuleResponse
+            {
+                Task = new TaskModuleMessageResponse
+                {
+                    Type = "result",
+                    Value = "{}"
+                }
+            });
+        }
 
+The take away from this snippet of code is that GetCardView() and GetQuickView() will be called.  You will have to write functions that render your cards and quickviews in the Bot driven ace.  What you return is what will get rendered in your ACE.  The functions should return data like below:
+GetCardView:
+{
+	templateType: "PrimaryTextCardView",
+	primaryText: "My Bot Demo",
+	actionButtons: [{
+		id: "buttonId",
+		type: "Action.Submit",
+		title: "Button label"
+		data: { _internalQuickViewId: "quickViewId" }
+	}]
+}
 
