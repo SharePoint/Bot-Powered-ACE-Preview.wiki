@@ -48,7 +48,7 @@ protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnCon
         }
 
 The take away from this snippet of code is that GetCardView() and GetQuickView() will be called.  You will have to write functions that render your cards and quickviews in the Bot driven ace.  What you return is what will get rendered in your ACE.  The functions should return data like below:
-GetCardView:
+### GetCardView:
 {
 	templateType: "PrimaryTextCardView",
 	primaryText: "My Bot Demo",
@@ -66,9 +66,10 @@ actionButtons: Buttons that will show up based on your template
 
 You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension)
 When you make these changes you should see a cardview card rendered as follows:
+
 ![image](https://user-images.githubusercontent.com/16929083/214687981-acca4699-ac44-4c5b-ba8c-3b5c0e866c87.png)
 
-GetQuickView:
+### GetQuickView:
 Your quick view data should be returned as follows:
 {
   data: {
@@ -114,7 +115,7 @@ Your quick view data should be returned as follows:
 After doing this you will see your quick view will render as follows:
 ![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)
 
-Create and deploy your package
+## Create and deploy your package
 In order to deploy a bot driven ace a teams package must be deployed to the app catalog.  The teams package must have a “bots” node conforming as follows:
     "bots": [
          {
