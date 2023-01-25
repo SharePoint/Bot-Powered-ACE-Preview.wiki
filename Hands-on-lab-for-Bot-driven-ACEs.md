@@ -20,7 +20,8 @@ Select Channels in the left navigation:
 ![image](https://user-images.githubusercontent.com/16929083/214686603-1f8e8a60-c8ae-4df7-953a-1cfb7c0dd6e2.png)
 Add the Microsoft 365 Extensions (Preview) channel.
 After that, you will just need to override the following function:
-protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
+
+        protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
         {
             JObject activityObject = turnContext.Activity.Value as JObject;
             if (activityObject != null)
