@@ -75,46 +75,46 @@ When you make these changes you should see a cardview card rendered as follows:
 
 ### GetQuickView:
 Your quick view data should be returned as follows:
-{
-  data: {
-    title: "Bot Quick View",
-    description: "Descript for Bot Quick View"
-  },
-  template: {
-    $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
-    type: "AdaptiveCard",
-    version: "1.2",
-    body: [
-      {
-        type: "Container",
-        separator: true,
-        items: [
-          {
-            type: "TextBlock",
-            text: "Benefits of Bot Aces",
-            color: "dark",
-            weight: "Bolder",
-            size: "large",
-            wrap: true,
-            maxLines: 1,
-            spacing: "None"
-          },
-          {
-            type: "TextBlock",
-            text: "When a Bot powers an Ace it allows you to customize the content of an Ace without deploying a new package, learning about the SPFX toolchain, or having to deploy updates to your customer sites.",
-            color: "dark",
-            wrap: true,
-            size: "medium",
-            maxLines: 5,
-            spacing: "None"
-          }
-        ]
-      }
-    ]
-  },
-  viewId: "",
-  viewStackSize: 1
-}
+        {
+                data: {
+                        title: "Bot Quick View",
+                        description: "Descript for Bot Quick View"
+                },
+                template: {
+                        $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+                        type: "AdaptiveCard",
+                        version: "1.2",
+                        body: [
+                        {
+                                type: "Container",
+                                separator: true,
+                                items: [
+                                {
+                                        type: "TextBlock",
+                                        text: "Benefits of Bot Aces",
+                                        color: "dark",
+                                        weight: "Bolder",
+                                        size: "large",
+                                        wrap: true,
+                                        maxLines: 1,
+                                        spacing: "None"
+                                },
+                                {
+                                        type: "TextBlock",
+                                        text: "When a Bot powers an Ace it allows you to customize the content of an Ace without deploying a new package, learning about the SPFX toolchain, or having to deploy updates to your customer sites.",
+                                        color: "dark",
+                                        wrap: true,
+                                        size: "medium",
+                                        maxLines: 5,
+                                        spacing: "None"
+                                }
+                                ]
+                        }
+                        ]
+                },
+                viewId: "",
+                viewStackSize: 1
+        }
 
 After doing this you will see your quick view will render as follows:
 ![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)
