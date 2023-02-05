@@ -15,7 +15,7 @@ Ensure that you have the following available:
 
   > [!NOTE]
       > After downloading ngrok, sign up and install [authtoken](https://ngrok.com/download).
-      > At the current time, a bot can only communicate either with Viva Connections (ACE) or with Teams. This limitation will be removed in the near future.
+> At the current time, a bot can only communicate either with Viva Connections (ACE) or with Teams. This limitation will be removed in the near future.
 
 ## A Note on the Tenant
 You have given access to a tenant that has 90 days limit lifetime. After 90 days, the tenant will be destroyed and all the data will no longer be available. Please be sure you backup all the information you need that are part of the tenant before the end of the private preview. 
