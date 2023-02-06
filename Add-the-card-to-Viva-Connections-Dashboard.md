@@ -1,0 +1,1 @@
+1. Follow the steps in this document to enable the tenant app catalog: 
