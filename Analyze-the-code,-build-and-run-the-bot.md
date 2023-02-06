@@ -2,7 +2,7 @@
 1. Launch the latest version of Visual Studio.
 2. Go to **File** > **Open** > **Project/Solution**.<br />
 ![image](https://user-images.githubusercontent.com/46542683/216857539-7e1e9f6c-6a44-483b-ab1f-f2589f1fb1b7.png)
-3. Select **TeamsMessagingExtensionsAction.csproj** file from **csharp** folder.
+3. Select **TeamsMessagingExtensionsAction.csproj** file from **/labs/NewBotACE/csharp/**.
 4. Open *TeamsMessagingExtensionsActionBot.cs* and locate the following code within the *TeamsMessagingExtensionsActionBot* class:
 ```
         protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
