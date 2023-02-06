@@ -89,7 +89,8 @@ The **Add a client secret** window appears.
 ***
     
 **To create tunnel for local web server**
-Use ngrok to create a tunnel to your locally running web server's publicly available HTTPS endpoints. Run the following command in ngrok:
+1. Use ngrok to create a tunnel to your locally running web server's publicly available HTTPS endpoints.
+1. Run the following command in ngrok:
 ```bash
      ngrok http --host-header=localhost 3978
 ```
