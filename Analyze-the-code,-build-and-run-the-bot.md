@@ -1,9 +1,9 @@
 **To build and run the service using latest version of Visual Studio**
 1. Launch the latest version of Visual Studio.
-1. Go to **File** > **Open** > **Project/Solution**.
+2. Go to **File** > **Open** > **Project/Solution**.<br />
 ![image](https://user-images.githubusercontent.com/46542683/216857539-7e1e9f6c-6a44-483b-ab1f-f2589f1fb1b7.png)
-1. Select **TeamsMessagingExtensionsAction.csproj** file from **csharp** folder.
-1. Open *TeamsMessagingExtensionsActionBot.cs* and locate the following code within the *TeamsMessagingExtensionsActionBot* class:
+3. Select **TeamsMessagingExtensionsAction.csproj** file from **csharp** folder.
+4. Open *TeamsMessagingExtensionsActionBot.cs* and locate the following code within the *TeamsMessagingExtensionsActionBot* class:
 ```
         protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
         {
@@ -32,8 +32,8 @@
             });
         }
 ```
-This code is the one that gets called when the user interacts with the card view or the quick view in the dashboard.
-1. In the same class, locate the following code which implements the *GetCardView()* method:
+This code is the one that gets called when the user interacts with the card view or the quick view in the dashboard.<br />
+5. In the same class, locate the following code which implements the *GetCardView()* method:
 ```
         private TaskModuleResponse GetCardView()
         {
@@ -78,7 +78,7 @@ When you make these changes you should see a cardview card rendered as follows:
 
 ![image](https://user-images.githubusercontent.com/16929083/214687981-acca4699-ac44-4c5b-ba8c-3b5c0e866c87.png)
 
-1. In the same class, locate the following code which implements the *GetQuickView()* method:
+6. In the same class, locate the following code which implements the *GetQuickView()* method:
 ```
         private TaskModuleResponse GetQuickView()
         {
@@ -132,10 +132,10 @@ When you make these changes you should see a cardview card rendered as follows:
         }
 ```
 After doing this you will see your quick view will render as follows:
-![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)
-1. Save the *TeamsMEssagingExtensionsAceBot.cs* file.
-1. Press **F5** to run the project.
-1. Select **Yes** if the following dialog appears:
+![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)<br />
+7. Save the *TeamsMEssagingExtensionsAceBot.cs* file.<br />
+8. Press **F5** to run the project.<br />
+9. Select **Yes** if the following dialog appears:
 
 ![image](https://user-images.githubusercontent.com/46542683/216857579-768c2002-f24c-47c2-a554-d4b4852a574b.png)
 
