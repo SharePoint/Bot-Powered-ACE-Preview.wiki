@@ -1,4 +1,4 @@
-1. Go to **appsettings.json** in cloned repository.
+1. Go to **appsettings.json** in cloned repository under **/labs/NewBotACE/csharp/**.
 2. Open **appsettings.json** in latest version of Visual Studio and update the following information:  
 * Set `"MicrosoftAppType"` to **MultiTenant**.
 * Set `"MicrosoftAppId"` to your bot's **Microsoft App ID**.
