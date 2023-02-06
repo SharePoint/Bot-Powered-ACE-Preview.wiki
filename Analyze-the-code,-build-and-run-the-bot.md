@@ -1,0 +1,143 @@
+**To build and run the service using latest version of Visual Studio**
+1. Launch the latest version of Visual Studio.
+1. Go to **File** > **Open** > **Project/Solution**.
+![image](https://user-images.githubusercontent.com/46542683/216857539-7e1e9f6c-6a44-483b-ab1f-f2589f1fb1b7.png)
+1. Select **TeamsMessagingExtensionsAction.csproj** file from **csharp** folder.
+1. Open *TeamsMessagingExtensionsActionBot.cs* and locate the following code within the *TeamsMessagingExtensionsActionBot* class:
+```
+        protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
+        {
+            JObject activityObject = turnContext.Activity.Value as JObject;
+            if (activityObject != null)
+            {
+                string activityValue = (string)((JValue)activityObject.Property("activity").Value).Value;
+                if (activityValue == "cardView")
+                {
+                    return Task.FromResult(GetCardView());
+                }
+                else if (activityValue == "quickView")
+                {
+                    return Task.FromResult(GetQuickView());
+                }
+            }
+
+            // Return empty for now;
+            return Task.FromResult(new TaskModuleResponse
+            {
+                Task = new TaskModuleMessageResponse
+                {
+                    Type = "result",
+                    Value = "{}"
+                }
+            });
+        }
+```
+This code is the one that gets called when the user interacts with the card view or the quick view in the dashboard.
+1. In the same class, locate the following code which implements the *GetCardView()* method:
+```
+        private TaskModuleResponse GetCardView()
+        {
+            return new TaskModuleResponse
+            {
+                Task = new TaskModuleMessageResponse
+                {
+                    Type = "result",
+                    Value = @"{
+                        ""aceData"" : {
+                            ""cardSize"": ""Medium"",
+                            ""dataVersion"": ""1.0"",
+                            ""id"": ""a1de36bb-9e9e-4b8e-81f8-853c3bba483f"",
+                            ""description"": ""This card is rendered from a bot"",
+                            ""iconProperty"": ""SharePointLogo"",
+                            ""instanceId"": ""how would I know"",
+                            ""properties"": {},
+                            ""title"": ""Bot Ace Demo""
+                        },
+                        ""templateType"": ""PrimaryTextCardView"",
+                        ""data"": {
+                          ""actionButtons"": [
+                            {
+                              ""title"": ""Details"",
+                              ""action"": {
+                                ""type"": ""QuickView"",
+                                ""parameters"": {
+                                    ""view"": ""a1de36bb-9e9e-4b8e-81f8-853c3bba483f_QUICK_VIEW""
+                                }
+                              }
+                            }
+                          ],
+                          ""primaryText"": ""My Bot Demo""
+                        }
+                      }"
+                },
+            };
+        }
+```
+You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension)
+When you make these changes you should see a cardview card rendered as follows:
+
+![image](https://user-images.githubusercontent.com/16929083/214687981-acca4699-ac44-4c5b-ba8c-3b5c0e866c87.png)
+
+1. In the same class, locate the following code which implements the *GetQuickView()* method:
+```
+        private TaskModuleResponse GetQuickView()
+        {
+            return new TaskModuleResponse
+            {
+                Task = new TaskModuleMessageResponse
+                {
+                    Type = "result",
+                    Value = @"{
+                      ""data"": {
+                        ""title"": ""Bot quick view"",
+                        ""description"": ""Bot description""
+                      },
+                      ""template"": {
+                        ""$schema"": ""http://adaptivecards.io/schemas/adaptive-card.json"",
+                        ""type"": ""AdaptiveCard"",
+                        ""version"": ""1.2"",
+                        ""body"": [
+                          {
+                            ""type"": ""Container"",
+                            ""separator"": true,
+                            ""items"": [
+                              {
+                                ""type"": ""TextBlock"",
+                                ""text"": ""Benefits of Bot Aces"",
+                                ""color"": ""dark"",
+                                ""weight"": ""Bolder"",
+                                ""size"": ""large"",
+                                ""wrap"": true,
+                                ""maxLines"": 1,
+                                ""spacing"": ""None""
+                              },
+                              {
+                                ""type"": ""TextBlock"",
+                                ""text"": ""When a Bot powers an Ace it allows you to customize the content of an Ace without deploying a new package, learning about the SPFX toolchain, or having to deploy updates to your customer sites."",
+                                ""color"": ""dark"",
+                                ""wrap"": true,
+                                ""size"": ""medium"",
+                                ""maxLines"": 6,
+                                ""spacing"": ""None""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      ""viewId"": """",
+                      ""viewStackSize"": 1
+                    }"
+                },
+            };
+        }
+```
+After doing this you will see your quick view will render as follows:
+![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)
+1. Save the *TeamsMEssagingExtensionsAceBot.cs* file.
+1. Press **F5** to run the project.
+1. Select **Yes** if the following dialog appears:
+
+![image](https://user-images.githubusercontent.com/46542683/216857579-768c2002-f24c-47c2-a554-d4b4852a574b.png)
+
+A webpage appears with a message **Your bot is ready!**.
+![image](https://user-images.githubusercontent.com/46542683/216857599-ea2056e5-3386-422f-8bc1-1eac308a8d3f.png)
