@@ -1,4 +1,4 @@
-  **To build and run the service using latest version of Visual Studio**
+**To build and run the service using latest version of Visual Studio**
 1. Launch the latest version of Visual Studio.
 1. Go to **File** > **Open** > **Project/Solution**.
 
