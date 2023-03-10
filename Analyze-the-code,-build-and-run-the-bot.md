@@ -49,7 +49,7 @@ This code is the one that gets called when the user interacts with the card view
                             ""id"": ""a1de36bb-9e9e-4b8e-81f8-853c3bba483f"",
                             ""description"": ""This card is rendered from a bot"",
                             ""iconProperty"": ""SharePointLogo"",
-                            ""instanceId"": ""how would I know"",
+                            ""instanceId"": """",
                             ""properties"": {},
                             ""title"": ""Bot Ace Demo""
                         },
@@ -133,9 +133,87 @@ When you make these changes you should see a cardview card rendered as follows:
 ```
 After doing this you will see your quick view will render as follows:
 ![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)<br />
-7. Save the *TeamsMEssagingExtensionsAceBot.cs* file.<br />
-8. Press **F5** to run the project.<br />
-9. Select **Yes** if the following dialog appears:
+
+7. In the same class, locate the following code which implements the *GetPropertyPaneConfiguration()* method:
+```
+private TaskModuleResponse GetPropertyPaneConfiguration()
+        {
+            return new TaskModuleResponse
+            {
+                Task = new TaskModuleMessageResponse
+                {
+                    Type = "result",
+                    Value = @"{
+                      ""pages"": [
+                        {
+                            ""header"": {
+                                ""description"": ""Property Pane for 8808c58d-a768-4256-b9e4-52ca6e469548""
+                            },
+                            ""groups"": [
+                                {
+                                    ""groupFields"": [
+                                        {
+                                            ""type"": 3, /** Type of Property Pane Field*/
+                                            ""targetProperty"": ""title"",
+                                            ""properties"": {
+                                                ""label"": ""Title"",
+                                                ""value"": ""Bot Ace Demo""
+                                            }
+                                        },
+                                        {
+                                            ""type"": 3,
+                                            ""targetProperty"": ""description"",
+                                            ""properties"": {
+                                                ""label"": ""Description"",
+                                                ""value"": ""This card is rendered from a bot""
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                      ]
+                    }"
+                },
+            };
+        }
+
+```
+After doing this, when in edit mode and editing your Bot ACE, you will see the below property pane configuration settings:
+
+8. In the same class, locate the following code which implements the *GetPropertyPaneConfiguration()* method:
+```
+private TaskModuleResponse SetAceProperties(JObject test)
+        {
+            dynamic json = JsonConvert.DeserializeObject(TeamsMessagingExtensionsActionBot.cardView);
+            foreach (dynamic property in test)
+            {
+                if (property.Key.Equals("title") || property.Key.Equals("description"))
+                {
+                    json.aceData[property.Key] = test[property.Key];
+                }
+                else
+                {
+                    json.data[property.Key] = test[property.Key];
+                }
+            }
+            TeamsMessagingExtensionsActionBot.cardView = JsonConvert.SerializeObject(json);
+            return new TaskModuleResponse
+            {
+                Task = new TaskModuleMessageResponse
+                {
+                    Type = "result",
+                    Value = TeamsMessagingExtensionsActionBot.cardView
+                },
+            };
+        }
+
+```
+After doing this, when in edit mode editing your Bot ACE, you will see your title changes reflected when apply is clicked.
+
+9. Save the *TeamsMEssagingExtensionsAceBot.cs* file.<br />
+10. Press **F5** to run the project.<br />
+11. Select **Yes** if the following dialog appears:
 
 ![image](https://user-images.githubusercontent.com/46542683/216857579-768c2002-f24c-47c2-a554-d4b4852a574b.png)
 
