@@ -181,7 +181,7 @@ private TaskModuleResponse GetPropertyPaneConfiguration()
 ```
 After doing this, when in edit mode and editing your Bot ACE, you will see the below property pane configuration settings:
 
-8. In the same class, locate the following code which implements the *GetPropertyPaneConfiguration()* method:
+8. In the same class, locate the following code which implements the *SetAceProperties(JObject test)* method:
 ```
 private TaskModuleResponse SetAceProperties(JObject test)
         {
