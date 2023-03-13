@@ -180,6 +180,7 @@ private TaskModuleResponse GetPropertyPaneConfiguration()
 
 ```
 After doing this, when in edit mode and editing your Bot ACE, you will see the below property pane configuration settings:
+![PP](https://user-images.githubusercontent.com/52517294/224761804-13ac0a23-c6eb-4e89-a619-eee9ae5eb51f.png)
 
 8. In the same class, locate the following code which implements the *SetAceProperties(JObject test)* method:
 ```
@@ -209,7 +210,9 @@ private TaskModuleResponse SetAceProperties(JObject test)
         }
 
 ```
-After doing this, when in edit mode editing your Bot ACE, you will see your title changes reflected when apply is clicked.
+After doing this, when in edit mode editing your Bot ACE, you will see your title changes reflected when apply is clicked:
+![PP pre apply](https://user-images.githubusercontent.com/52517294/224762019-7f8c09e0-8afd-4e88-bd11-8dee418fef10.png)
+![PP post apply](https://user-images.githubusercontent.com/52517294/224762048-2b8bccc6-eed2-4a87-9e06-b7e1dfa41150.png)
 
 9. Save the *TeamsMEssagingExtensionsAceBot.cs* file.<br />
 10. Press **F5** to run the project.<br />
