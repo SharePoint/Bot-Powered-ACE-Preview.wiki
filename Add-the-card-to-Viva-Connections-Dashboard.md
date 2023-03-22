@@ -2,15 +2,14 @@
 1. Go to SharePoint admin center
 1. Select **More Features** and then click on **Open** under "Apps".
 <img width="932" alt="image" src="https://user-images.githubusercontent.com/46542683/216858793-25829c13-9b42-4c53-bc41-b30c48ed9455.png">
->*NOTE*
-> if the app catalog doesn't exist the system will take some seconds to create the application catalog before landing on the page showed above.
-1. In your cloned repository, go to **labs** > **NewBotACE** > **csharp** > **TeamsAppManifest**.
-1. Create a .zip with the following files that are present in the **Manifest** folder: 
-* manifest.json
-* icon-outline.png
-* icon-color.png
-1. Add the zip file to the Application catalog.
-1. When prompted, selet "Enable this app and add it to all sites" option and then click "Enable app"
+<br><*NOTE*> if the app catalog doesn't exist the system will take some seconds to create the application catalog before landing on the page showed above. <br><br>
+3. In your cloned repository, go to **labs** > **NewBotACE** > **csharp** > **TeamsAppManifest**.<br>
+4. Create a .zip with the following files that are present in the **Manifest** folder: <br>
+* manifest.json<br>
+* icon-outline.png<br>
+* icon-color.png<br>
+5. Add the zip file to the Application catalog.<br>
+6. When prompted, selet "Enable this app and add it to all sites" option and then click "Enable app"<br>
 
 ![image](https://user-images.githubusercontent.com/46542683/216859660-02ee9d81-5ad4-4c3f-8b1a-6f87490aa7a1.png)
 
