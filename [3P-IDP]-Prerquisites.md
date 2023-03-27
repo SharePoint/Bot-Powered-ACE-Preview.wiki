@@ -1,3 +1,4 @@
+# Instructions
 1. [Complete Hands on Lab 1.](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Hands-on-lab-1:--Build-a-new-bot-to-power-a-card-in-Viva-Connections-dashboard) 
 2. [Create the third party identity provider.](https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/authentication/add-authentication?tabs=dotnet%2Cdotnet-sample#create-the-identity-provider)
 3. [Configure the identity provider and register it with your bot.](https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/authentication/add-authentication?tabs=dotnet%2Cdotnet-sample#configure-the-identity-provider-connection-and-register-it-with-the-bot)
