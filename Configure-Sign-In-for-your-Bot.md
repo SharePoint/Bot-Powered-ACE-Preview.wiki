@@ -81,7 +81,6 @@ private TaskModuleResponse getCompleteCardView()
   };
 }
 ```
-
-1. Save the TeamsMEssagingExtensionsAceBot.cs file.
-1. Press F5 to run the project.
-1. Select Yes if the following dialog appears:
+6. Save the TeamsMEssagingExtensionsAceBot.cs file.
+7. Press F5 to run the project.
+8. Select Yes if the following dialog appears:
