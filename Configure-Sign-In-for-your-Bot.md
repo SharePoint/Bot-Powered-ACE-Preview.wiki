@@ -1,4 +1,4 @@
-Similar to instructions from the Hands on Lab, you will need to return the sign in card.
+# Instructions
 
 1. Launch the latest version of Visual Studio.
 1. Go to File > Open > Project/Solution.
