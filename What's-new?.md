@@ -7,3 +7,5 @@
  - These methods can be overridden if using the bot builder framework provided at [here](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/BotBuilder%20DotNet).  Override methods OnSharePointTaskGetCardViewAsync, OnSharePointTaskGetQuickViewAsync, OnSharePointTaskGetPropertyPaneConfigurationAsync and OnSharePointTaskSetPropertyPaneConfigurationAsync
 
  - Bots that were handling task/fetch with a given activity will no longer work
+
+ - Lab has been updated accordingly. 
