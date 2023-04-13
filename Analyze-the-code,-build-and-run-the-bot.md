@@ -45,8 +45,18 @@ You can find out more about this data, how it is rendered and the different card
 
 
 To run the project:
-1. Press **F5** to run the project.<br />
-1. Select **Yes** if the following dialog appears:
+1. Go and fetch our bot builder framework nuget package; to do this first click manage nuget package from your solution explorer
+![image](https://user-images.githubusercontent.com/46542683/231894383-5b8b4cf9-abd7-48e4-b103-4a316c7e9771.png)
+2. From there click the settings cog in the top right:
+![image](https://user-images.githubusercontent.com/46542683/231894489-caa6e68c-a52b-48a8-9469-8538f5af5d62.png)
+3. Add a new package source that references the output packages from the cloned repository:
+```
+<your local path>\BotPoweredACEPreview\BotBuilder DotNet\outputpackages
+```
+Once you have done that you will see Microsoft.Bot.Builder from your local nuget package.
+4. Install latest stable 0.0.0 version.
+5. Press **F5** to run the project.<br />
+6. Select **Yes** if the following dialog appears:
 
 ![image](https://user-images.githubusercontent.com/46542683/216857579-768c2002-f24c-47c2-a554-d4b4852a574b.png)
 
