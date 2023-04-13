@@ -21,25 +21,25 @@ Let's quickly review what those methods are and how they get used by ACEs infras
 ```
 OnSharePointTaskGetCardViewAsync
 ```
-This method get called when a card view is rendered. As a card may have multiple views, each view rendering will call this method. The code in the sample generates this output:
+This method gets called when a card view is rendered. As a card may have multiple views, each view rendering will call this method. The code in the sample generates this output:
 ![image](https://user-images.githubusercontent.com/16929083/214687981-acca4699-ac44-4c5b-ba8c-3b5c0e866c87.png)
 
 ```
 OnSharePointTaskGetQuickViewAsync
 ```
-This method get called when a quick view is rendered. As a card may have multiple quick views, each view rendering will call this method. The code in the sample generates this output:
+This method gets called when a quick view is rendered. As a card may have multiple quick views, each view rendering will call this method. The code in the sample generates this output:
 After doing this you will see your quick view will render as follows:
 ![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)<br />
 
 ```
 OnSharePointTaskGetPropertyPaneConfigurationAsync
 ```
-This method get called when the dahsboard operator configures the card and opens the property pane. Developers can use this method to surface configuration options for the operator to configure a specific instance of the card.
+This method gets called when the dahsboard operator configures the card and opens the property pane. Developers can use this method to surface configuration options for the operator to configure a specific instance of the card.
 
 ```
 OnSharePointTaskSetPropertyPaneConfigurationAsync
 ```
-This method get called when the dashboard operator commits the changes in the property pane.
+This method gets called when the dashboard operator commits the changes in the property pane.
 
 You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension).
 
@@ -54,6 +54,7 @@ To run the project:
 <your local path>\BotPoweredACEPreview\BotBuilder DotNet\outputpackages
 ```
 Once you have done that you will see Microsoft.Bot.Builder from your local nuget package.
+
 4. Install latest stable 0.0.0 version.
 5. Press **F5** to run the project.<br />
 6. Select **Yes** if the following dialog appears:
