@@ -3,11 +3,19 @@
 1. Select **More Features** and then click on **Open** under "Apps".
 <img width="932" alt="image" src="https://user-images.githubusercontent.com/46542683/216858793-25829c13-9b42-4c53-bc41-b30c48ed9455.png">
 <br><*NOTE*> if the app catalog doesn't exist the system will take some seconds to create the application catalog before landing on the page showed above. <br><br>
-3. In your cloned repository, go to **labs** > **NewBotACE** > **csharp** > **TeamsAppManifest**.<br>
+3. In your cloned repository, go to <br>
+<li> If using C#: **labs** > **NewBotACE** > **csharp** > **TeamsAppManifest**.</li>
+<li> If using NodeJS: **labs** > **NewBotACE** > **nodeJS** > **appPackage**.</li><br>
 4. Create a .zip with the following files that are present in the **Manifest** folder: <br>
-* manifest.json<br>
-* icon-outline.png<br>
-* icon-color.png<br>
+<li> If using C#:</li>
+<ul><li>manifest.json<br></li>
+<li>icon-outline.png<br></li>
+<li>icon-color.png<br></li></ul>
+<li> If using NodeJS</li>
+<ul><li>manifest.json<br></li>
+<li>outline.png<br></li>
+<li>color.png<br></li></ul> 
+
 5. Add the zip file to the Application catalog.<br>
 6. When prompted, selet "Enable this app and add it to all sites" option and then click "Enable app"<br>
 
