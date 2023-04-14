@@ -10,7 +10,7 @@ npm install
 * Leave "MicrosoftAppTenantId" blank for MultiTenant bot.
 * Set "BaseUrl" to the fully qualified domain name. <br> <br>
 ![env](https://user-images.githubusercontent.com/52517294/232114659-6f0d6fc6-14de-4b40-854f-afeb92ae9395.png)
-4. Locate the [manifest.json file](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/NewBotACE/nodejs/appPackage/manifest.json) in BotPoweredACEPreview/labs/NewBotACE/nodejsappPackage.<br />
+4. Locate the [manifest.json file](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/NewBotACE/nodejs/appPackage/manifest.json) in BotPoweredACEPreview/labs/NewBotACE/nodejs/appPackage.<br />
 5. Open `manifest.json` in the latest version of Visual Studio Code and make the following changes:
 * Replace the `<<validDomain>>` with your fully qualified domain name.
 * Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**. <br><br>
