@@ -11,7 +11,7 @@
 <ul><li>manifest.json<br></li>
 <li>icon-outline.png<br></li>
 <li>icon-color.png<br></li></ul>
-<li> If using NodeJS</li>
+<li> If using NodeJS:</li>
 <ul><li>manifest.json<br></li>
 <li>outline.png<br></li>
 <li>color.png<br></li></ul> 
