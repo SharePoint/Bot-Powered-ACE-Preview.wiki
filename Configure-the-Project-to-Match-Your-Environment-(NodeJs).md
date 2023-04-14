@@ -12,8 +12,10 @@ npm install
 ![env](https://user-images.githubusercontent.com/52517294/232114659-6f0d6fc6-14de-4b40-854f-afeb92ae9395.png)
 4. Locate the [manifest.json file](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/NewBotACE/nodejs/appPackage/manifest.json) in BotPoweredACEPreview/labs/NewBotACE/nodejs/appPackage.<br />
 5. Open `manifest.json` in the latest version of Visual Studio Code and make the following changes:
+* Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**.  
 * Replace the `<<validDomain>>` with your fully qualified domain name.
-* Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**. <br><br>
+* Replace `{teamSiteDomain}` with your team site domain<br><br>
 
 
-
+![manifest1](https://user-images.githubusercontent.com/52517294/232171489-141a8931-5833-4dd8-af3a-53b5f1f3d1e7.png)
+![manifest2](https://user-images.githubusercontent.com/52517294/232171498-5ee70706-e258-4f04-8503-fd7ae9604da5.png)
