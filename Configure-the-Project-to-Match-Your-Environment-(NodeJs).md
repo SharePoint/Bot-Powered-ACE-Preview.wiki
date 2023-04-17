@@ -1,6 +1,6 @@
 1. Navigate to [BotPoweredACEPreview/BotBuilderNodeJs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/BotBuilderNodeJs) and run:
 ```bash
-npm install
+npm install --legacy-peer-deps
 ```
 2. Navigate to [BotPoweredACEPreview/labs/NewBotACE/nodejs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/NewBotACE/nodejs) and run:
 ```bash
