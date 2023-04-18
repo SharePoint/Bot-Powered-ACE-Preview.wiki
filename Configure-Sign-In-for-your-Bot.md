@@ -25,12 +25,14 @@
 1. You can edit the sign in card view properties in `GenerateSignInCardView()`.
 1. Depending on the authenticated resource from your third party IDP edit the `GenerateCardView()` method.
 
-Sign in view:
+### Sign in view:
 ![image](https://user-images.githubusercontent.com/17734016/232920569-9a74469d-0138-4416-a562-b92c318abce0.png)
+
 The user will need to click "Sign In", which will open the third party IDP in a new tab. After signing in, the user will be shown a six digit magic code that they will need to enter to complete sign on. They will need to click "Complete Sign In" and input that code. Then click submit.
 
-Signed in view:
+### Signed in view:
 ![image](https://user-images.githubusercontent.com/17734016/232920969-a28eddcc-9506-4b92-ba9b-3fe2d99bdcc1.png)
+
 
 6. Save the SharePointBotDrivenAceAuthenticationBot.cs file.
 7. Press F5 to run the project.
