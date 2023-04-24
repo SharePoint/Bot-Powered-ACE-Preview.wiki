@@ -21,7 +21,7 @@
 ```
 
 ## Update card view logic
-1. Open `bots/SharePointBotDrivenAceAuthenticationBot.cs`
+1. Open authentication lab: [csharp](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/BotAuthenticationACE/csharp) or [nodejs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/BotAuthenticationACE/nodejs).
 1. You can edit the sign in card view properties in `GenerateSignInCardView()`.
 1. Depending on the authenticated resource from your third party IDP edit the `GenerateCardView()` method.
 
