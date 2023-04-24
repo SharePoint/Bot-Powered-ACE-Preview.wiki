@@ -36,4 +36,3 @@ The user will need to click "Sign In", which will open the third party IDP in a 
 
 6. Save the SharePointBotDrivenAceAuthenticationBot.cs file.
 7. Press F5 to run the project.
-8. Select Yes if the following dialog appears:
