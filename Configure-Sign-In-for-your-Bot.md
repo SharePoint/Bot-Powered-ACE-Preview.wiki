@@ -4,7 +4,7 @@
 1. Launch the latest version of Visual Studio.
 1. Go to File > Open > Project/Solution.
 ![image](https://user-images.githubusercontent.com/17734016/228085900-f8d14f78-5b29-40e2-8f57-f0ae71e45f80.png)
-1. Select BotAuthenticationACE.sln file from /labs/BotAuthenticationACE/csharp/.
+1. Select BotAuthenticationACE.sln file from /labs/BotAuthenticationACE/csharp/ or /labs/BotAuthenticationACE/nodejs/
 
 ## Update appsettings
 1. [NEW] Add ConnectionName for your third party identify provider created during the previous step into appsettings.json.
@@ -21,7 +21,7 @@
 ```
 
 ## Update card view logic
-1. Open authentication lab: [csharp](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/BotAuthenticationACE/csharp) or [nodejs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/BotAuthenticationACE/nodejs).
+1. Open authentication SharePointAdaptiveCardExtensionAuthBot: [csharp](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/BotAuthenticationACE/csharp/Bots/SharePointAdaptiveCardExtensionAuthBot.cs) or SOON: [nodejs](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/BotAuthenticationACE/nodejs/Bots/SharePointAdaptiveCardExtensionAuthBot.cs).
 1. You can edit the sign in card view properties in `GenerateSignInCardView()`.
 1. Depending on the authenticated resource from your third party IDP edit the `GenerateCardView()` method.
 
