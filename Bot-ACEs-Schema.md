@@ -17,6 +17,8 @@ When edits to the bot-driven ACE have been made in the property pane and 'apply'
 ### OnSharePointTaskHandleActionAsync
 When a user action emits an Action.Submit or an Action.Execute action, a call to `OnSharePointTaskHandleActionAsync` will be sent to the bot whereby the bot can respond to that user action. The bot should return a HandleActionResponse with an option RenderArguments to render a new view, either Card view or QuickView view.
 
+## Schema
+
 #### AceData
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
