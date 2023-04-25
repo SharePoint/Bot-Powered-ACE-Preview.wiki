@@ -40,7 +40,7 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Type | type | [Action.ActionType](#Action.ActionType) | yes | Determines the type of action |
-| Parameters | parameters | [Action.ActionType](#Action.ActionType) | yes | Parameters needed to perform said action |
+| Parameters | parameters | [ICardActionParameters](#ICardActionParameters) | yes | Parameters needed to perform said action |
 
 #### Action.ActionType
 | Enum | Value | Description |
