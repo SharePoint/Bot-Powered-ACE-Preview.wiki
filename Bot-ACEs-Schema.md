@@ -45,13 +45,13 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 #### Action.ActionType
 | Enum | Value | Description |
 | - | - | - |
-| QuickView | 'QuickView' 
-| Submit | 'Submit'
-| ExternalLink | 'ExternalLink' 
-| SelectMedia | 'VivaAction.SelectMedia'
-| GetLocation | 'VivaAction.GetLocation' 
-| ShowLocation| 'VivaAction.ShowLocation'
-| Execute | 'Execute'
+| QuickView | 'QuickView' | this action opens the quick view
+| Submit | 'Submit' | action.submit 
+| ExternalLink | 'ExternalLink'  |this action opens an external link
+| SelectMedia | 'VivaAction.SelectMedia' | this action allows for selecting media for upload
+| GetLocation | 'VivaAction.GetLocation' | this action invokes a get location event
+| ShowLocation| 'VivaAction.ShowLocation'| this action invokes a show location event
+| Execute | 'Execute'| action.execute
 
 #### GetCardViewResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
