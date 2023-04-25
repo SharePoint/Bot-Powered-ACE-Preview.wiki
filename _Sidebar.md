@@ -1,5 +1,6 @@
 * [Home](https://github.com/SharePoint/BotPoweredACEPreview/wiki)
 * [What's new?](https://github.com/SharePoint/BotPoweredACEPreview/wiki/What's-new%3F)
+* [Bot ACE Schema](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Bot-ACEs-Schema)
 * [Hands on Lab 1A: Build a new bot to power a card in Viva Connections dashboard using C#](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Hands-on-lab-1:--Build-a-new-bot-to-power-a-card-in-Viva-Connections-dashboard)
   - [Prerequisites](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Prerequisites)
   - [Create and register your bot in Azure AD portal](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Create-and-register-your-bot-in-Azure-AD-portal)
