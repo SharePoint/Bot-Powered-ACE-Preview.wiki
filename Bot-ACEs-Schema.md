@@ -2,7 +2,7 @@
 
 ## Methods
 ### OnSharePointTaskGetCardViewAsync
-When the bot-driven ACE is loading on the dashboard in either read mode or edit mode, a call to OnSharePointTaskGetCardViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a GetCardViewResponse here. [oh za](#HandleActionResponseType )
+When the bot-driven ACE is loading on the dashboard in either read mode or edit mode, a call to OnSharePointTaskGetCardViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a GetCardViewResponse here.
 
 <div></div>
 
