@@ -45,8 +45,13 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 #### Action.ActionType
 | Enum | Value | Description |
 | - | - | - |
-| Medium| "Medium"
-| Large| "Large"
+| QuickView | 'QuickView' 
+| Submit | 'Submit'
+| ExternalLink | 'ExternalLink' 
+| SelectMedia | 'VivaAction.SelectMedia'
+| GetLocation | 'VivaAction.GetLocation' 
+| ShowLocation| 'VivaAction.ShowLocation'
+| Execute | 'Execute'
 
 #### GetCardViewResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
