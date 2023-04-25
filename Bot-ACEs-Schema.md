@@ -4,9 +4,6 @@
 ### OnSharePointTaskGetCardViewAsync
 When the bot-driven ACE is loading on the dashboard in either read mode or edit mode, a call to OnSharePointTaskGetCardViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a [GetCardViewResponse](#GetCardViewResponse) here.
 
-<div></div>
-
-
 
 ### OnSharePointTaskGetQuickViewAsync
 When the quick view of the bot-driven ACE is loading, a call to OnSharePointTaskGetQuickViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a GetQuickViewResponse here.
@@ -29,16 +26,16 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Title | title| string | yes | Title displayed in bot-driven ACE's header area |
 | IconProperty | iconProperty| string| no | ... |
 | Description | description| string | yes | Description for bot-driven ACE |
-| Properties | properties | any | no (required for SignInCardView) | Property bag for bot-driven ACE. Requires 'uri' and 'connectionName' properties for Sign In Card View  |
+| Properties | properties | any | no (required for SignInCardView) | Property bag for bot-driven ACE<br><br>Requires 'uri' and 'connectionName' properties for Sign In Card View  |
 
 #### GetCardViewResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | TemplateType| templateType | [GetCardViewResponse.CardViewTemplateType](#GetCardViewResponse.CardViewTemplateType) | yes, will default to basic card view if not specified | Determines whether the card view will be a Basic, Image, Primary Text, or Sign In Card View |
-| AceData| aceData| AceData | no | ... |
-| Data | data | ICardParameters | no | ... |
-| OnCardSelection | onCardSelection | IOnCardSelectionActionParameters | no | ... |
-| CardButtons | cardButtons| ActionButton | no | ... |
+| AceData| aceData| [AceData](#AceData) | no | ... |
+| Data | data | [ICardParameters](#ICardParameters) | no | ... |
+| OnCardSelection | onCardSelection | [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters) | no | ... |
+| CardButtons | cardButtons| [ActionButton](#ActionButton) | no | ... |
 | ViewId| viewId | string | yes | id associated with the card view |
 
 #### GetCardViewResponse.CardViewTemplateType
