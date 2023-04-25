@@ -19,7 +19,7 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 
 ## Schema
 
-#### AceData
+### AceData
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | CardSize | cardSize | [AceData.AceCardSize](#AceData.AceCardSize) | yes | Determines whether the card will be a Medium or Large card |
@@ -30,19 +30,19 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Description | description| string | yes | Description for bot-driven ACE |
 | Properties | properties | any | no (required for SignInCardView) | Property bag for bot-driven ACE<br><br>Requires 'uri' and 'connectionName' properties for Sign In Card View  |
 
-#### AceData.AceCardSize
+### AceData.AceCardSize
 | Enum | Value 
 | - | - | 
 | Medium| "Medium"
 | Large| "Large"
 
-#### Action
+### Action
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Type | type | [Action.ActionType](#Action.ActionType) | yes | Determines the type of action |
 | Parameters | parameters | [ICardActionParameters](#ICardActionParameters) | yes | Parameters needed to perform said action |
 
-#### Action.ActionType
+### Action.ActionType
 | Enum | Value | Description |
 | - | - | - |
 | QuickView | 'QuickView' | this action opens the quick view
@@ -53,7 +53,49 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | ShowLocation| 'VivaAction.ShowLocation'| this action invokes a show location event
 | Execute | 'Execute'| action.execute
 
-#### GetCardViewResponse
+### ActionButton
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Title | title | string | yes | text displayed on the button |
+| Action | action | [Action](#Action) | yes | action associated with the button |
+
+### BaseCardParameters
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| IconProperty | iconProperty| string | no | ... |
+| IconAltText | iconAltText| string | no | ... |
+| Title | title | string | no | ... |
+
+### BasicCardParameters extends [BaseCardParameters](#BaseCardParameters) implements [ICardParameters](#ICardParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| PrimaryText| primaryText | string | no | primary text displayed in the basic card view |
+
+### ExecuteAction extends [Action](#Action)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Verb | verb | string | no | verb associated with this action |
+
+### ExternalLinkParameters
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| IsTeamsDeepLink| isTeamsDeepLink| boolean | no | ... |
+| Target| target| string | no | external link to navigate to|
+
+### FocusParameters
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| FocusTarget| focusTarget| string | no | ... |
+| AriaLive| ariaLive| FocusParameters.AriaLive | no | ... |
+
+### FocusParameters.AriaLive
+| Enum | Value
+| - | - | 
+| Polite| "polite"
+| Assertive| "assertive"
+| Off| "off"
+
+### GetCardViewResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | TemplateType| templateType | [GetCardViewResponse.CardViewTemplateType](#GetCardViewResponse.CardViewTemplateType) | yes, will default to basic card view if not specified | Determines whether the card view will be a Basic, Image, Primary Text, or Sign In Card View |
@@ -63,7 +105,7 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | CardButtons | cardButtons| [ActionButton](#ActionButton) | no | ... |
 | ViewId| viewId | string | yes | id associated with the card view |
 
-#### GetCardViewResponse.CardViewTemplateType
+### GetCardViewResponse.CardViewTemplateType
 | Enum | Value | Description |
 | - | - | - |
 | BasicCardView | "Basic"
@@ -71,13 +113,13 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | PrimaryTextCardView | "PrimaryText"
 | SignInCardView | "SignIn"
 
-#### HandleActionResponse
+### HandleActionResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | ResponseType | responseType | HandleActionResponseType | yes | ... |
 | RenderArguments | renderArguments | SharePointViewResponse | no | ... |
 
-#### HandleActionResponseType 
+### HandleActionResponseType 
 | Enum Value | Description |
 | - | - |
 | Card |
