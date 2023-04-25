@@ -4,6 +4,24 @@
 ### OnSharePointTaskGetCardViewAsync
 When the bot-driven ACE is loading on the dashboard in either read mode or edit mode, a call to OnSharePointTaskGetCardViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a GetCardViewResponse here.
 
+#### GetCardViewResponse
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| TemplateType| templateType | CardViewTemplateType | yes, will default to basic card view if not specified | ... |
+| AceData| aceData| AceData | no | ... |
+| Data | data | ICardParameters | no | ... |
+| OnCardSelection | onCardSelection | IOnCardSelectionActionParameters | no | ... |
+| CardButtons | cardButtons| ActionButton | no | ... |
+| ViewId| viewId | string | yes | id associated with the card view |
+
+#### CardViewTemplateType
+| Enum | Value | Description |
+| - | - | - |
+| BasicCardView | "Basic"
+| ImageCardView | "Image"
+| PrimaryTextCardView | "PrimaryText"
+| SignInCardView | "SignIn"
+
 ### OnSharePointTaskGetQuickViewAsync
 When the quick view of the bot-driven ACE is loading, a call to OnSharePointTaskGetQuickViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a GetQuickViewResponse here.
 
