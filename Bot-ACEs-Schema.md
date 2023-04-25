@@ -30,6 +30,12 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Description | description| string | yes | Description for bot-driven ACE |
 | Properties | properties | any | no (required for SignInCardView) | Property bag for bot-driven ACE<br><br>Requires 'uri' and 'connectionName' properties for Sign In Card View  |
 
+#### AceData.AceCardSize
+| Enum | Value | Description |
+| - | - | - |
+| Medium| "Medium"
+| Large| "Large"
+
 #### GetCardViewResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
