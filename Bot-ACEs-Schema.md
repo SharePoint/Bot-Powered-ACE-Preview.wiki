@@ -208,3 +208,40 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Longitude | longitude| number | yes | longitude coordinates of location  |
 | Timestamp| timestamp| number| no | ... |
 | Accuracy| accuracy| number| no | ... |
+
+### PrimaryTextCardParameters extends [BaseCardParameters](#BaseCardParameters) implements [ICardParameters](#ICardParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| PrimaryText| primaryText| string | yes | primary text displayed for a primary text card view |
+| Description| description| string | yes | description displayed for a primary text card view |
+
+
+### PropertyPaneCheckboxProperties implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Text| text| string | yes | text displayed for a checkbox field in the property pane |
+| Disabled| disabled| boolean | yes | whether the checkbox is enabled |
+| Checked| checked| boolean | yes | whether the checkbox is checked |
+
+### PropertyPaneChoiceGroupIconProperties
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| OfficeFabricIconFontName | officeFabricIconFontName | string | yes | name of the icon to use from the Office Fabric icon set |
+
+### PropertyPaneChoiceGroupImageSize
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Width | width| number | yes | width of the image |
+| Height| height| number | yes | height of the image |
+
+### PropertyPaneChoiceGroupOption
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AriaLabel| ariaLabel| string | yes | aria label for the given control|
+| Disabled| disabled| boolean | yes | whether the control is enabled |
+| Checked| checked| boolean | yes | whether the control is checked |
+| IconProps| iconProps| [PropertyPaneChoiceGroupIconProperties](#PropertyPaneChoiceGroupIconProperties)| yes | properties for the icon associated with the control|
+| ImageSize| imageSize| [PropertyPaneChoiceGroupImageSize](#PropertyPaneChoiceGroupImageSize)| yes | size of the image for the control |
+| ImageSrc| imageSrc| string| yes | source url for the image of the control |
+| Key| key| string| yes | ... |
+| Text| text| string| yes | text displayed for the control |
