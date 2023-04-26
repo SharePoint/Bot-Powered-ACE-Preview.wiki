@@ -9,13 +9,13 @@ When the bot-driven ACE is loading on the dashboard in either read mode or edit 
 When the quick view of the bot-driven ACE is loading, a call to OnSharePointTaskGetQuickViewAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a GetQuickViewResponse here.
 
 ### OnSharePointTaskGetPropertyPaneConfigurationAsync
-When the bot-driven ACE is being edited in edit mode, a call to OnSharePointTaskGetPropertyPaneConfigurationAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a IPropertyPaneConfiguration here.
+When the bot-driven ACE is being edited in edit mode, a call to OnSharePointTaskGetPropertyPaneConfigurationAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a [GetPropertyPaneConfigurationResponse](#GetPropertyPaneConfigurationResponse) here.
 
 ### OnSharePointTaskSetPropertyPaneConfigurationAsync
 When edits to the bot-driven ACE have been made in the property pane and 'apply' has been clicked, a call to OnSharePointTaskSetPropertyPaneConfigurationAsync will be sent to the bot whereby the bot can respond to that user action. The bot should return a SetPropertyPaneConfigurationResponse with an option RenderArguments to render a new Card view.
 
 ### OnSharePointTaskHandleActionAsync
-When a user action emits an Action.Submit or an Action.Execute action, a call to `OnSharePointTaskHandleActionAsync` will be sent to the bot whereby the bot can respond to that user action. The bot should return a HandleActionResponse with an option RenderArguments to render a new view, either Card view or QuickView view.
+When a user action emits an Action.Submit or an Action.Execute action, a call to `OnSharePointTaskHandleActionAsync` will be sent to the bot whereby the bot can respond to that user action. The bot should return a [HandleActionResponse](#HandleActionResponse) with an option RenderArguments to render a new view, either Card view or QuickView view.
 
 ## Schema
 
@@ -113,15 +113,38 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | PrimaryTextCardView | "PrimaryText"
 | SignInCardView | "SignIn"
 
+### GetLocationActionParameters implements [ICardParameters](#ICardParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| ChooseLocationOnMap| chooseLocationOnMap| boolean | no, defaults to false | determines whether a location on the map can be chosen |
+
+### GetPropertyPaneConfigurationResponse
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Pages | pages | [[PropertyPanePage](#PropertyPanePage)] | yes | array of page objects in the property pane |
+| CurrentPage| currentPage| number | yes | current page displayed in the property pane |
+| LoadingIndicatorDelayTime| loadingIndicatorDelayTime| number | no | ... |
+| ShowLoadingIndicator| showLoadingIndicator| boolean | no | ... |
+
+### GetQuickViewResponse
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Data| data| [IQuickViewData](#IQuickViewData) | yes | array of page objects in the property pane |
+| Template| template| AdaptiveCard | yes | template rendered for the quick view |
+| ViewId| viewId| string | yes | id associated with the given quick view |
+| Title | title| string | no, title displayed defaults to title property in [AceData](#AceData) | title displayed in the quick view header |
+| externalLink | externalLink | [ExternalLinkParameters](#ExternalLinkParameters) | no | ... |
+| FocusParameters| focusParameters| [FocusParameters](#FocusParameters) | no | ... |
+
 ### HandleActionResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | ResponseType | responseType | HandleActionResponseType | yes | ... |
-| RenderArguments | renderArguments | SharePointViewResponse | no | ... |
+| RenderArguments | renderArguments | SharePointViewResponse | no | the view you want to render |
 
-### HandleActionResponseType 
-| Enum Value | Description |
-| - | - |
-| Card |
-| QuickView |
-| NoOp |
+### HandleActionReponse.ResponseType
+| Enum| Value | Description |
+| - | - |-|
+| CardView | "Card"| render a card view
+| QuickView | "QuickView"| render a quick view
+| NoOp | "NoOp"| no operation needed
