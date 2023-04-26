@@ -148,3 +148,58 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | CardView | "Card"| render a card view
 | QuickView | "QuickView"| render a quick view
 | NoOp | "NoOp"| no operation needed
+
+### ICardActionParameters
+| Description | Implemented by
+| - | - |
+| Empty interface implemented by acceptable action parameter classes | [GetLocationActionParameters](#GetLocationActionParameters), [QuickViewParameters](#QuickViewParameters), [SelectMediaActionParameters](#SelectMediaActionParameters), [ShowLocationActionParameters](#ShowLocationActionParameters)|
+
+### ICardParameters
+| Description | Implemented by
+| - | - |
+| Empty interface implemented by acceptable card parameter classes | [BasicCardParameters](#BasicCardParameters), [ImageCardParameters](#ImageCardParameters), [PrimaryTextCardParameters](#PrimaryTextCardParameters), [SignInCardParameters](#SignInCardParameters)|
+
+### IExecuteCardParameters extends [ICardActionParameters](#ICardActionParameters)
+| Description | Implemented by
+| - | - |
+| Key of type string and value of unknown type pair property that can be defined for execute card action parameters. | When passing parameters for Action.Execute, parameters must abide by this interface |
+
+### ImageCardParameters extends [BaseCardParameters](#BaseCardParameters) implements [ICardParameters](#ICardParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| PrimaryText| primaryText| string | no | primary text to be displayed by the image card view |
+| ImageUrl| imageUrl| string | no | url of the image to be displayed by the image card view |
+| ImageAltText| imageAltText| string | no | alt text of the image to be displayed by the image card view |
+
+### IOnCardSelectionActionParameters
+| Description | Implemented by
+| - | - |
+| Empty interface implemented by action parameter classes that can be used for the onCardSelection event| [QuickViewParameters](#QuickViewParameters), [SelectMediaActionParameters](#SelectMediaActionParameters), [ShowLocationActionParameters](#ShowLocationActionParameters)|
+
+### IPropertyPaneFieldProperties
+| Description | Implemented by
+| - | - |
+| Empty interface for property pane field properties| [PropertyPaneCheckboxProperties](#PropertyPaneCheckboxProperties), [PropertyPaneChoiceGroupProperties](#PropertyPaneChoiceGroupProperties), [PropertyPaneDropDownProperties](#PropertyPaneDropDownProperties), [PropertyPaneLabelProperties](#PropertyPaneLabelProperties), [PropertyPaneLinkProperties](#PropertyPaneLinkProperties), [PropertyPaneSliderProperties](#PropertyPaneSliderProperties), [PropertyPaneTextFieldProperties](#PropertyPaneTextFieldProperties),[PropertyPaneToggleProperties](#PropertyPaneToggleProperties)|
+
+### IPropertyPaneGroupOrConditionalGroup
+| Description | Implemented by
+| - | - |
+| Empty interface for property pane group or conditional group | [PropertyPaneGroup](#PropertyPaneGroup)|
+
+### IQuickViewData
+| Description | Implemented by
+| - | - |
+| Empty interface for data used to render the quick view | N/A |
+
+### ISubmitCardParametersextends [ICardActionParameters](#ICardActionParameters)
+| Description | Implemented by
+| - | - |
+| Key of type string and value of unknown type pair property that can be defined for submit card action parameters. | When passing parameters for Action.Submit, parameters must abide by this interface |
+
+### Location
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Latitude| latitude| number | yes | latitude coordinates of location |
+| Longitude | longitude| number | yes | longitude coordinates of location  |
+| Timestamp| timestamp| number| no | ... |
+| Accuracy| accuracy| number| no | ... |
