@@ -139,8 +139,8 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 ### HandleActionResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
-| ResponseType | responseType | HandleActionResponseType | yes | ... |
-| RenderArguments | renderArguments | SharePointViewResponse | no | the view you want to render |
+| ResponseType | responseType | HandleActionReponse.ResponseType | yes | ... |
+| RenderArguments | renderArguments | [ISharepointViewResponse](#ISharepointViewResponse)| no | the view you want to render |
 
 ### HandleActionReponse.ResponseType
 | Enum| Value | Description |
@@ -191,7 +191,12 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | - | - |
 | Empty interface for data used to render the quick view | N/A |
 
-### ISubmitCardParametersextends [ICardActionParameters](#ICardActionParameters)
+### ISharepointViewResponse
+| Description | Implemented by
+| - | - |
+| Empty interface for view response classes | [GetCardViewResponse](#GetCardViewResponse), [GetQuickViewResponse](#GetQuickViewResponse)|
+
+### ISubmitCardParameters extends [ICardActionParameters](#ICardActionParameters)
 | Description | Implemented by
 | - | - |
 | Key of type string and value of unknown type pair property that can be defined for submit card action parameters. | When passing parameters for Action.Submit, parameters must abide by this interface |
