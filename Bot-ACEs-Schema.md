@@ -72,6 +72,12 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | - | - | - | - | - |
 | PrimaryText| primaryText | string | no | primary text displayed in the basic card view |
 
+### ConfirmationDialog
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Title| title| string | yes | title of confirmation dialog |
+| Message | message| string | yes | message displayed in confirmation dialog |
+
 ### ExecuteAction 
 extends [Action](#Action)
 | Property | jsonPropertyName | Type | IsRequired | Description |
