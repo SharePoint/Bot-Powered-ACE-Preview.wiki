@@ -66,12 +66,14 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | IconAltText | iconAltText| string | no | ... |
 | Title | title | string | no | ... |
 
-### BasicCardParameters extends [BaseCardParameters](#BaseCardParameters) implements [ICardParameters](#ICardParameters)
+### BasicCardParameters
+extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | PrimaryText| primaryText | string | no | primary text displayed in the basic card view |
 
-### ExecuteAction extends [Action](#Action)
+### ExecuteAction 
+extends [Action](#Action)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Verb | verb | string | no | verb associated with this action |
@@ -113,7 +115,8 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | PrimaryTextCardView | "PrimaryText"
 | SignInCardView | "SignIn"
 
-### GetLocationActionParameters implements [ICardParameters](#ICardParameters)
+### GetLocationActionParameters 
+implements [ICardParameters](#ICardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | ChooseLocationOnMap| chooseLocationOnMap| boolean | no, defaults to false | determines whether a location on the map can be chosen |
@@ -159,12 +162,14 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | - | - |
 | Empty interface implemented by acceptable card parameter classes | [BasicCardParameters](#BasicCardParameters), [ImageCardParameters](#ImageCardParameters), [PrimaryTextCardParameters](#PrimaryTextCardParameters), [SignInCardParameters](#SignInCardParameters)|
 
-### IExecuteCardParameters extends [ICardActionParameters](#ICardActionParameters)
+### IExecuteCardParameters 
+extends [ICardActionParameters](#ICardActionParameters)
 | Description | Implemented by
 | - | - |
 | Key of type string and value of unknown type pair property that can be defined for execute card action parameters. | When passing parameters for Action.Execute, parameters must abide by this interface |
 
-### ImageCardParameters extends [BaseCardParameters](#BaseCardParameters) implements [ICardParameters](#ICardParameters)
+### ImageCardParameters 
+extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | PrimaryText| primaryText| string | no | primary text to be displayed by the image card view |
@@ -196,7 +201,8 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | - | - |
 | Empty interface for view response classes | [GetCardViewResponse](#GetCardViewResponse), [GetQuickViewResponse](#GetQuickViewResponse)|
 
-### ISubmitCardParameters extends [ICardActionParameters](#ICardActionParameters)
+### ISubmitCardParameters 
+extends [ICardActionParameters](#ICardActionParameters)
 | Description | Implemented by
 | - | - |
 | Key of type string and value of unknown type pair property that can be defined for submit card action parameters. | When passing parameters for Action.Submit, parameters must abide by this interface |
@@ -209,14 +215,16 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Timestamp| timestamp| number| no | ... |
 | Accuracy| accuracy| number| no | ... |
 
-### PrimaryTextCardParameters extends [BaseCardParameters](#BaseCardParameters) implements [ICardParameters](#ICardParameters)
+### PrimaryTextCardParameters 
+extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | PrimaryText| primaryText| string | yes | primary text displayed for a primary text card view |
 | Description| description| string | yes | description displayed for a primary text card view |
 
 
-### PropertyPaneCheckboxProperties implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+### PropertyPaneCheckboxProperties 
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Text| text| string | yes | text displayed for a checkbox field in the property pane |
@@ -245,3 +253,234 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | ImageSrc| imageSrc| string| yes | source url for the image of the control |
 | Key| key| string| yes | ... |
 | Text| text| string| yes | text displayed for the control |
+
+### PropertyPaneChoiceGroupProperties 
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Label| label| string | yes | label for the choice group |
+| Options| options| [[PropertyPaneChoiceGroupOption](#PropertyPaneChoiceGroupOption)]| yes | array of choice group options for this choice group |
+
+### PropertyPaneDropDownOption 
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Index| index| number| yes | the index for this option |
+| Key| key| string | yes | key to uniquely identify this option |
+| Text | text | string | yes | text displayed for this option |
+| Type| type| PropertyPaneDropDownOption.DropDownOptionType | no, defaults to PropertyPaneDropDownOption.DropDownOptionType.Normal | type of dropdown |
+
+### PropertyPaneDropDownOption.DropDownOptionType
+| Enum | Value | Description |
+| - | - | - |
+| Normal| 0 | render normal menu item
+| Divider| 1 | render a divider
+| Header| 2 | render menu item as a header
+
+### PropertyPaneDropDownProperties
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AriaLabel| ariaLabel| string | yes | aria label for the given control|
+| AriaPositionInSet| ariaPositionInSet| number | yes | ... |
+| AriaSetSize| ariaSetSize| number | yes | ... |
+| Label| label| string | yes | label for the choice group |
+| Disabled| disabled| boolean | yes | whether the control is enabled |
+| ErrorMessage| errorMessage| string | yes | ... |
+| SelectedKey| selectedKey| string | yes | key of selected drop down option |
+| Options| options| [[PropertyPaneDropDownOption](#PropertyPaneDropDownOption)]| yes | ... |
+
+### PropertyPaneGroup
+implements [IPropertyPaneGroupOrConditionalGroup](#IPropertyPaneGroupOrConditionalGroup)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| GroupFields| groupFields| [[PropertyPaneGroupField](#PropertyPaneGroupField)]| yes | array of fields part of this group |
+| GroupName| groupName| string | yes | name of the group |
+| IsCollapsed| isCollapsed| boolean | yes | whether the group is collapsed in the property pane |
+| IsGroupNameHidden| isGroupNameHidden| boolean | yes | whether the group name is hidden|
+
+### PropertyPaneGroupField
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Type| type| [PropertyPaneGroupField.FieldType](#PropertyPaneGroupField.FieldType)| yes | type of property pane group field |
+| TargetProperty| targetProperty| string | yes | key of targeted property |
+| Properties| properties| [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties) | yes | properties of the group field |
+| ShouldFocus| shouldFocus| boolean | yes | whether this control should be focused on|
+
+### PropertyPaneGroupField.FieldType
+| Enum | Value 
+| - | - | 
+| CheckBox| 2 |
+| TextField| 3 |
+| Toggle| 5|
+| Dropdown| 6 |
+| Label| 7 |
+| Slider| 8 |
+| ChoiceGroup| 10 |
+| HorizontalRule| 12 |
+| Link| 13 |
+| DynamicField| 14 |
+| DynamicFieldSet| 16 |
+| SpinButton| 17 |
+| ThumbnailPicker| 18 |
+| IconPicker| 19 |
+
+### PropertyPaneLabelProperties
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Text| text| string | yes | text of label property  |
+| Required| required| boolean | yes | whether the label is required |
+
+### PropertyPaneLinkPopupWindowProperties
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Width | width| number | yes | width of the popup|
+| Height| height| number | yes | height of the popup |
+| Title| title| string | yes | title of the popup  |
+| PositionWindowPosition| positionWindowPosition| PropertyPaneLinkPopupWindowProperties.PopupWindowPosition | yes | position of popup |
+
+### PropertyPaneLinkPopupWindowProperties.PopupWindowPosition
+| Enum | Value 
+| - | - | 
+| Center | 0|
+| RightTop| 1 |
+| LeftTop| 2|
+| RightBottom| 3 |
+| LeftBottom| 4 |
+
+### PropertyPaneLinkProperties
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Text| text| string | yes | text of link property |
+| Target | target | string | yes | ...  |
+| Href| href| string | yes |...  |
+| Disabled| disabled| boolean | yes | whether the control is enabled |
+| PopupWindowProps| popupWindowProps| [PropertyPaneLinkPopupWindowProperties](#PropertyPaneLinkPopupWindowProperties)| yes | properties for the popup window |
+
+
+### PropertyPanePage
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| DisplayGroupsAsAccordion| displayGroupsAsAccordion| boolean | yes | whether the groups on the PropertyPanePage are displayed as accordion or not |
+| Groups| groups| [[IPropertyPaneGroupOrConditionalGroup](#IPropertyPaneGroupOrConditionalGroup)]| yes | array of property pane groups belonging on this page |
+| Header| header| string | [PropertyPanePageHeader](#PropertyPanePageHeader)| ...  |
+| Href| href| string | yes |...  |
+
+| PopupWindowProps| popupWindowProps| [PropertyPaneLinkPopupWindowProperties](#PropertyPaneLinkPopupWindowProperties)| yes | properties for the popup window |
+
+### PropertyPanePageHeader
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Description| description| string| yes | description of the header |
+
+### PropertyPaneSliderProperties
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Label| label| string | yes | label for the slider |
+| Value| value| string | yes | value of the slider |
+| AriaLabel| ariaLabel| string | yes | aria label for the given control|
+| Disabled| disabled| boolean | yes | whether the control is enabled |
+| Max| max| number| yes | max value of the slider |
+| Min| min| number| yes | min value of the slider |
+| Step| step| number| yes | difference between the two adjacent values of the Slider. Defaults to 1 |
+| ShowValue| showValue| boolean | yes | whether value of slider is shown |
+
+### PropertyPaneTextFieldProperties
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Label| label| string | yes | label for the slider |
+| Value| value| string | yes | value of the slider |
+| AriaLabel| ariaLabel| string | yes | aria label for the given control|
+| DeferredValidationTime| deferredValidationTime| number| yes | amount of time to wait before validating after the users stop typing in ms |
+| Description| description| string | yes | description displayed for the text field|
+| Disabled| disabled| boolean | yes | whether the control is enabled |
+| ErrorMessage| errorMessage| string | yes | ... |
+| LogName| logName| string | yes | ... |
+| MaxLength| maxLength| number| yes | max length of text field|
+| Multiline| multiline| boolean | yes | whether or not the text field is a multiline text field |
+| Placeholder| placeholder| string | yes | placeholder text for the text field |
+| Resizable| resizable| boolean | yes | whether or not the text field is resizable |
+| Rows| rows| number| yes | value that specifies the visible height of a text area(multiline text TextField) in lines |
+| Underlined| underlined| boolean | yes | whether or not the text field is underlined |
+| ValidateOnFocusIn| validateOnFocusIn| boolean | yes | whether to run validation when the PropertyPaneTextField is focused |
+| ValidateOnFocusOut| validateOnFocusOut| boolean | yes | whether to run validation when the PropertyPaneTextField is out of focus or on blur|
+
+### PropertyPaneToggleProperties
+implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AriaLabel| ariaLabel| string | yes | aria label for the given control|
+| Label| label| string | yes | label for the slider |
+| Disabled| disabled| boolean | yes | whether the control is enabled |
+| Checked| checked| boolean | yes | whether the toggle is checked |
+| Key| key| string | yes | key to uniquely identify the field |
+| OffText| offText| string | yes | text to display when toggle is OFF |
+| OnText| onText| string | yes | text to display when toggle is ON |
+| OnAriaLabel| onAriaLabel| string | yes | text for screen-reader to announce when toggle is ON |
+| OffAriaLabel| offAriaLabel| string | yes | text for screen-reader to announce when toggle is OFF |
+
+### QuickViewParameters
+implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| View| view| string | yes | view id of the desired quick view|
+
+### SelectMediaActionParameters
+implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| MediaType| mediaType| SelectMediaActionParameters.MediaType | yes | type of media to be selected |
+| AllowMultipleCapture| allowMultipleCapture| boolean | yes | whether multiple files can be selected |
+| MaxSizePerFile| maxSizePerFile| number| no| max size per file selected|
+| SupportedFileFormats| supportedFileFormats| string[] | no | supported file formats of select media action|
+
+### SelectMediaActionParameters.MediaType
+| Enum | Value 
+| - | - | 
+| Image| 1 |
+| Audio| 4 |
+| Document| 8|
+
+### SelectMediaActionParameters
+implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| MediaType| mediaType| SelectMediaActionParameters.MediaType | yes | type of media to be selected |
+| AllowMultipleCapture| allowMultipleCapture| boolean | yes | whether multiple files can be selected |
+| MaxSizePerFile| maxSizePerFile| number| no| max size per file selected|
+| SupportedFileFormats| supportedFileFormats| string[] | no | supported file formats of select media action|
+
+### SetPropertyPaneConfigurationResponse
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| ResponseType | responseType | SetPropertyPaneConfigurationResponse.ResponseType | yes | ... |
+| RenderArguments | renderArguments | [ISharepointViewResponse](#ISharepointViewResponse)| no | the view you want to render |
+
+### SetPropertyPaneConfigurationResponse.ResponseType
+| Enum| Value | Description |
+| - | - |-|
+| CardView | "Card"| render a card view
+| NoOp | "NoOp"| no operation needed
+
+### ShowLocationActionParameters
+implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| LocationCoordinates| locationCoordinates| [Location](#Location) | yes | location to be shown by show location action |
+
+### SignInCardParameters
+extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| PrimaryText| primaryText | string | yes | primary text displayed in the sign in card view |
+| Description| description| string | yes | description displayed in the sign in card view |
+| SignInButtonText| signInButtonText| string | yes | text displayed on the sign in button |
+
+### SubmitAction
+extends [Action](#Action)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| ConfirmationDialog| confirmationDialog| IConfirmationDialog | no | confirmation dialog associated with this action |
