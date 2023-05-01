@@ -364,6 +364,7 @@ implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
 | Text| text| string | yes | text of link property |
 | Target | target | string | no | this attribute specifies where to display the linked resource. |
 | Href| href| string | yes |Location to which the link is targeted to  |
+| AriaLabel| ariaLabel| string | no | aria label for the property pane link  |
 | Disabled| disabled| boolean | no | whether the control is enabled |
 | PopupWindowProps| popupWindowProps| [PropertyPaneLinkPopupWindowProperties](#PropertyPaneLinkPopupWindowProperties)| no | properties for the popup window |
 
