@@ -105,6 +105,7 @@ implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionAct
 | Off| "off"
 
 ### GetCardViewResponse
+implements [ISharePointViewResponse](#ISharePointViewResponse)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | TemplateType| templateType | [GetCardViewResponse.CardViewTemplateType](#GetCardViewResponse.CardViewTemplateType) | yes, will default to basic card view if not specified | Determines whether the card view will be a Basic, Image, Primary Text, or Sign In Card View |
@@ -137,6 +138,7 @@ implements [ICardParameters](#ICardParameters)
 | ShowLoadingIndicator| showLoadingIndicator| boolean | no | Indicates whether the loading indicator should be displayed on top of the property pane or not |
 
 ### GetQuickViewResponse
+implements [ISharePointViewResponse](#ISharePointViewResponse)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Data| data| [IQuickViewData](#IQuickViewData) | no | data used to render the adaptive card template |
@@ -203,7 +205,7 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | - | - |
 | Empty interface for data used to render the quick view | N/A |
 
-### ISharepointViewResponse
+### ISharePointViewResponse
 | Description | Implemented by
 | - | - |
 | Empty interface for view response classes | [GetCardViewResponse](#GetCardViewResponse), [GetQuickViewResponse](#GetQuickViewResponse)|
