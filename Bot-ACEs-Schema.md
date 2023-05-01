@@ -85,6 +85,7 @@ extends [Action](#Action)
 | Verb | verb | string | no | verb associated with this action |
 
 ### ExternalLinkParameters
+implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | IsTeamsDeepLink| isTeamsDeepLink| boolean | no | Indicates whether this is a Teams Deep Link |
