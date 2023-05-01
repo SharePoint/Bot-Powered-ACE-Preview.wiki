@@ -145,7 +145,7 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | Template| template| AdaptiveCard | yes | template rendered for the quick view |
 | ViewId| viewId| string | yes | id associated with the given quick view |
 | Title | title| string | no, title displayed defaults to title property in [AceData](#AceData) | title displayed in the quick view header |
-| externalLink | externalLink | [ExternalLinkParameters](#ExternalLinkParameters) | no | external link for when the quick view is clicked on |
+| ExternalLink | externalLink | [ExternalLinkParameters](#ExternalLinkParameters) | no | external link for when the quick view is clicked on |
 | FocusParameters| focusParameters| [FocusParameters](#FocusParameters) | no | focus element parameters in the quick view |
 
 ### HandleActionResponse
