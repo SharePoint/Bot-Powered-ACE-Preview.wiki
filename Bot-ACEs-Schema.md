@@ -112,7 +112,7 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
 | Data | data | [ICardParameters](#ICardParameters) | yes | data needed to render the desired card view, please use the parameters class that matches the type of card view required |
 | OnCardSelection | onCardSelection | [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters) | no | action parameters for the action to be performed when the ACE is clicked on  |
-| CardButtons | cardButtons| [ActionButton](#ActionButton) | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
+| CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
 | ViewId| viewId | string | yes | id associated with the card view |
 
 ### GetCardViewResponse.CardViewTemplateType
