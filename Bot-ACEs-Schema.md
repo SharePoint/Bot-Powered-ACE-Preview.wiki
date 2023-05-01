@@ -124,7 +124,7 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | SignInCardView | "SignIn"
 
 ### GetLocationActionParameters 
-implements [ICardParameters](#ICardParameters)
+implements [ICardActionParameters](#ICardActionParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | ChooseLocationOnMap| chooseLocationOnMap| boolean | no, defaults to false | determines whether a location on the map can be chosen |
