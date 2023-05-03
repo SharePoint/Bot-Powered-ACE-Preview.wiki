@@ -82,6 +82,7 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 extends [Action](#Action)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
+| Parameters | parameters | Dictionary<string, Object> (C#) <br> {[key: string]: unknown} {Node) | yes | overridden parameters property for Action.Execute |
 | Verb | verb | string | no | verb associated with this action |
 
 ### ExternalLinkParameters
@@ -171,12 +172,6 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | - | - |
 | Empty interface implemented by acceptable card parameter classes | [BasicCardParameters](#BasicCardParameters), [ImageCardParameters](#ImageCardParameters), [PrimaryTextCardParameters](#PrimaryTextCardParameters), [SignInCardParameters](#SignInCardParameters)|
 
-### IExecuteCardParameters 
-extends [ICardActionParameters](#ICardActionParameters)
-| Description | Implemented by
-| - | - |
-| Key of type string and value of unknown type pair property that can be defined for execute card action parameters. | When passing parameters for Action.Execute, parameters must abide by this interface |
-
 ### ImageCardParameters 
 extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
@@ -209,12 +204,6 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | Description | Implemented by
 | - | - |
 | Empty interface for view response classes | [GetCardViewResponse](#GetCardViewResponse), [GetQuickViewResponse](#GetQuickViewResponse)|
-
-### ISubmitCardParameters 
-extends [ICardActionParameters](#ICardActionParameters)
-| Description | Implemented by
-| - | - |
-| Key of type string and value of unknown type pair property that can be defined for submit card action parameters. | When passing parameters for Action.Submit, parameters must abide by this interface |
 
 ### Location
 | Property | jsonPropertyName | Type | IsRequired | Description |
@@ -481,4 +470,5 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 extends [Action](#Action)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
+| Parameters | parameters | Dictionary<string, Object> (C#) <br> {[key: string]: unknown} {Node) | yes | overridden parameters property for Action.Submit|
 | ConfirmationDialog| confirmationDialog| IConfirmationDialog | no | confirmation dialog associated with this action |
