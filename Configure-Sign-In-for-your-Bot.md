@@ -21,7 +21,7 @@
 ```
 
 ## Update card view logic
-1. Open authentication SharePointAdaptiveCardExtensionAuthBot: [csharp](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/BotAuthenticationACE/csharp/Bots/SharePointAdaptiveCardExtensionAuthBot.cs) or SOON: [nodejs](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/BotAuthenticationACE/nodejs/Bots/SharePointAdaptiveCardExtensionAuthBot.cs).
+1. Open authentication SharePointAdaptiveCardExtensionAuthBot: [csharp](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/BotAuthenticationACE/csharp/Bots/SharePointAdaptiveCardExtensionAuthBot.cs) or [nodejs](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/BotAuthenticationACE/nodejs/bots/sharepointAuthenticationBot.js).
 1. You can edit the sign in card view properties in `GenerateSignInCardView()`.
 1. Depending on the authenticated resource from your third party IDP edit the `GenerateCardView()` method.
 
