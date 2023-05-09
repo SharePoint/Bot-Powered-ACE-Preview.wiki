@@ -17,12 +17,12 @@ npm install
 * Set "MicrosoftAppId" to your bot's Microsoft App ID.
 * Set "MicrosoftAppPassword" to your bot's Value of the Client Secret ID.
 * Leave "MicrosoftAppTenantId" blank for MultiTenant bot.
-* Set "BaseUrl" to the fully qualified domain name. <br> <br>
+* Set "BaseUrl" to your ngrok domain. <br> <br>
 ![env](https://user-images.githubusercontent.com/52517294/232114659-6f0d6fc6-14de-4b40-854f-afeb92ae9395.png)
 7. Locate the [manifest.json file](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/labs/NewBotACE/nodejs/appPackage/manifest.json) in BotPoweredACEPreview/labs/NewBotACE/nodejs/appPackage.<br />
 8. Open `manifest.json` in the latest version of Visual Studio Code and make the following changes:
 * Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**.  
-* Replace the `<<validDomain>>` with your fully qualified domain name.
+* Replace the `<<validDomain>>` with your ngrok domain.
 * Replace `{teamSiteDomain}` with your team site domain<br><br>
 
 
