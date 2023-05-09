@@ -1,10 +1,7 @@
-1. Navigate to [BotPoweredACEPreview/BotBuilderNodeJs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/BotBuilderNodeJs) and run:
+1. Ensure node version is 16.19
+2. Navigate to [BotPoweredACEPreview/BotBuilderNodeJs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/BotBuilderNodeJs) and run:
 ```bash
 npm install --legacy-peer-deps
-```
-2. Then run (don't worry about the error shown):
-```bash
-yarn
 ```
 3. Finally, run:
 ```bash
