@@ -43,6 +43,7 @@ This method gets called when the dashboard operator commits the changes in the p
 
 You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension).
 
+Before beginning the steps below, be sure to follow the [readMe](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/BotBuilder%20DotNet/README.md) for the C# bot framework to build the solution there first. This will populate the outputpackages folder referenced in step 3 below. 
 
 To run the project:
 1. Go and fetch our bot builder framework nuget package; to do this first click manage nuget package from your solution explorer
