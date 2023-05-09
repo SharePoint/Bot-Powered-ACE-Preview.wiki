@@ -36,28 +36,11 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Medium| "Medium"
 | Large| "Large"
 
-### Action
-| Property | jsonPropertyName | Type | IsRequired | Description |
-| - | - | - | - | - |
-| Type | type | [Action.ActionType](#Action.ActionType) | yes | Determines the type of action |
-| Parameters | parameters | [ICardActionParameters](#ICardActionParameters) | yes | Parameters needed to perform said action |
-
-### Action.ActionType
-| Enum | Value | Description |
-| - | - | - |
-| QuickView | 'QuickView' | this action opens the quick view
-| Submit | 'Submit' | action.submit 
-| ExternalLink | 'ExternalLink'  |this action opens an external link
-| SelectMedia | 'VivaAction.SelectMedia' | this action allows for selecting media for upload
-| GetLocation | 'VivaAction.GetLocation' | this action invokes a get location event
-| ShowLocation| 'VivaAction.ShowLocation'| this action invokes a show location event
-| Execute | 'Execute'| action.execute
-
 ### ActionButton
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Title | title | string | yes | text displayed on the button |
-| Action | action | [Action](#Action) | yes | action associated with the button |
+| Action | action | [SharepointAction](#SharepointAction) | yes | action associated with the button |
 
 ### BaseCardParameters
 | Property | jsonPropertyName | Type | IsRequired | Description |
@@ -79,7 +62,7 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | Message | message| string | yes | message displayed in confirmation dialog |
 
 ### ExecuteAction 
-extends [Action](#Action)
+extends [SharepointAction](#SharepointAction)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Parameters | parameters | Dictionary<string, Object> (C#) <br> {[key: string]: unknown} {Node) | yes | overridden parameters property for Action.Execute |
@@ -112,7 +95,7 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | TemplateType| templateType | [GetCardViewResponse.CardViewTemplateType](#GetCardViewResponse.CardViewTemplateType) | yes, will default to basic card view if not specified | Determines whether the card view will be a Basic, Image, Primary Text, or Sign In Card View |
 | AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
 | Data | data | [ICardParameters](#ICardParameters) | yes | data needed to render the desired card view, please use the parameters class that matches the type of card view required |
-| OnCardSelection | onCardSelection | [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters) | no | action parameters for the action to be performed when the ACE is clicked on  |
+| OnCardSelection | onCardSelection | [SharepointAction](#SharepointAction) | no | action parameters for the action to be performed when the ACE is clicked on  |
 | CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
 | ViewId| viewId | string | yes | id associated with the card view |
 
@@ -452,6 +435,23 @@ implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionAct
 | CardView | "Card"| render a card view
 | NoOp | "NoOp"| no operation needed
 
+### SharepointAction
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Type | type | [SharepointAction.ActionType](#SharepointAction.ActionType) | yes | Determines the type of action |
+| Parameters | parameters | [ICardActionParameters](#ICardActionParameters) | yes | Parameters needed to perform said action |
+
+### SharepointAction.ActionType
+| Enum | Value | Description |
+| - | - | - |
+| QuickView | 'QuickView' | this action opens the quick view
+| Submit | 'Submit' | action.submit 
+| ExternalLink | 'ExternalLink'  |this action opens an external link
+| SelectMedia | 'VivaAction.SelectMedia' | this action allows for selecting media for upload
+| GetLocation | 'VivaAction.GetLocation' | this action invokes a get location event
+| ShowLocation| 'VivaAction.ShowLocation'| this action invokes a show location event
+| Execute | 'Execute'| action.execute
+
 ### ShowLocationActionParameters
 implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
@@ -467,7 +467,7 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | SignInButtonText| signInButtonText| string | yes | text displayed on the sign in button |
 
 ### SubmitAction
-extends [Action](#Action)
+extends [SharepointAction](#SharepointAction)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Parameters | parameters | Dictionary<string, Object> (C#) <br> {[key: string]: unknown} {Node) | yes | overridden parameters property for Action.Submit|
