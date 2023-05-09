@@ -1,9 +1,14 @@
-**To build and run the service using latest version of Visual Studio**
+**To populate the outputPackages folder for the following steps**
 1. Launch the latest version of Visual Studio.
 2. Go to **File** > **Open** > **Project/Solution**.<br />
 ![image](https://user-images.githubusercontent.com/46542683/216857539-7e1e9f6c-6a44-483b-ab1f-f2589f1fb1b7.png)
-3. Select **TeamsMessagingExtensionsAction.csproj** file from **/labs/NewBotACE/csharp/**.
-4. Open *SharePointAdapativeCardExtensionBot.cs* under */Bots* folder. In the *SharePointAdapativeCardExtensionBot* class you will find these following methods:
+3. Select the [botframework solution](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/BotBuilder%20DotNet/Microsoft.Bot.Builder.sln) 
+4. Build the solution. This will populate the outputpackages folder with the local versions of the bot framework nuget packages required to run the lab
+
+**To build and run the service using latest version of Visual Studio**
+1. Go to **File** > **Open** > **Project/Solution**.<br />
+2. Select **TeamsMessagingExtensionsAction.csproj** file from **/labs/NewBotACE/csharp/**.
+3. Open *SharePointAdapativeCardExtensionBot.cs* under */Bots* folder. In the *SharePointAdapativeCardExtensionBot* class you will find these following methods:
 ```
 protected override Task<GetQuickViewResponse> OnSharePointTaskGetQuickViewAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
 ...
@@ -42,8 +47,6 @@ OnSharePointTaskSetPropertyPaneConfigurationAsync
 This method gets called when the dashboard operator commits the changes in the property pane.
 
 You can find out more about this data, how it is rendered and the different card view templates at https://aka.ms/spfx or more specifically [Build your first SharePoint Adaptive Card Extension | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/viva/get-started/build-first-sharepoint-adaptive-card-extension).
-
-**Before beginning the steps below**, be sure to follow the [readMe](https://github.com/SharePoint/BotPoweredACEPreview/blob/main/BotBuilder%20DotNet/README.md) for the C# bot framework to build the solution there first. This will populate the outputpackages folder referenced in step 3 below.
 
 To run the project:
 1. Go and fetch our bot builder framework nuget package; to do this first click manage nuget package from your solution explorer
