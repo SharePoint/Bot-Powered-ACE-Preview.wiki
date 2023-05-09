@@ -5,7 +5,7 @@ npm install --legacy-peer-deps
 ```
 3. Finally, run:
 ```bash
-npm install -g yarn && yarn build
+npm install -g yarn; yarn build
 ```
 4. Now, navigate to [BotPoweredACEPreview/labs/NewBotACE/nodejs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/NewBotACE/nodejs) and run:
 ```bash
