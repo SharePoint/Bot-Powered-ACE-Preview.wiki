@@ -135,10 +135,10 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 ### HandleActionResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
-| ResponseType | responseType | HandleActionReponse.ResponseType | yes | CardView, QuickView, NoOp |
+| ResponseType | responseType | HandleActionReponse.ResponseTypeOption | yes | CardView, QuickView, NoOp |
 | RenderArguments | renderArguments | [ISharepointViewResponse](#ISharepointViewResponse)| yes, if response type is CardView or QuickView. no, if NoOp | the view you want to render |
 
-### HandleActionReponse.ResponseType
+### HandleActionReponse.ResponseTypeOption
 | Enum| Value | Description |
 | - | - |-|
 | CardView | "Card"| render a card view
@@ -426,10 +426,10 @@ implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionAct
 ### SetPropertyPaneConfigurationResponse
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
-| ResponseType | responseType | SetPropertyPaneConfigurationResponse.ResponseType | yes | CardView, NoOp |
+| ResponseType | responseType | SetPropertyPaneConfigurationResponse.ResponseTypeOption | yes | CardView, NoOp |
 | RenderArguments | renderArguments | [ISharepointViewResponse](#ISharepointViewResponse)| yes, if response type is CardView or QuickView. no, if NoOp | the view you want to render |
 
-### SetPropertyPaneConfigurationResponse.ResponseType
+### SetPropertyPaneConfigurationResponse.ResponseTypeOption 
 | Enum| Value | Description |
 | - | - |-|
 | CardView | "Card"| render a card view
@@ -438,10 +438,10 @@ implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionAct
 ### SharepointAction
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
-| Type | type | [SharepointAction.ActionType](#SharepointAction.ActionType) | yes | Determines the type of action |
+| Type | type | [SharepointAction.ActionTypeOption](#SharepointAction.ActionTypeOption) | yes | Determines the type of action |
 | Parameters | parameters | [ICardActionParameters](#ICardActionParameters) | yes | Parameters needed to perform said action |
 
-### SharepointAction.ActionType
+### SharepointAction.ActionTypeOption
 | Enum | Value | Description |
 | - | - | - |
 | QuickView | 'QuickView' | this action opens the quick view
