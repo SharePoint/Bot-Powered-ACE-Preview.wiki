@@ -1,3 +1,6 @@
+## 05/09/2023
+ - The schema to use for our C# hands-on labs has been updated. Bots that were using an older version of the schema in previous versions of the C#lab may break. Please refer to the new schema [here](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Bot-ACEs-Schema).
+- The lab for 3P IDP is now available in both [C#](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/BotAuthenticationACE/csharp) and [NodeJS](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/labs/BotAuthenticationACE/nodejs)
 ## 04/27/2023
  - The schema to use for our NodeJS hands-on labs has been updated. Bots that were using an older version of the schema in previous versions of the NodeJS lab may break. Please refer to the new schema [here](https://github.com/SharePoint/BotPoweredACEPreview/wiki/Bot-ACEs-Schema). We are working to update the C# schema soon as well.
 
