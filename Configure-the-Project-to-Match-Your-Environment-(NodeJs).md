@@ -1,4 +1,4 @@
-1. Ensure node version is 16.19
+1. Ensure node version is v16.19.0
 2. Navigate to [BotPoweredACEPreview/BotBuilderNodeJs](https://github.com/SharePoint/BotPoweredACEPreview/tree/main/BotBuilderNodeJs) and run:
 ```bash
 npm install --legacy-peer-deps
