@@ -40,7 +40,7 @@ When a user action emits an Action.Submit or an Action.Execute action, a call to
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Title | title | string | yes | text displayed on the button |
-| Action | action | [SharepointAction](#SharepointAction) | yes | action associated with the button |
+| Action | action | [IAction](#IAction) | yes | action associated with the button |
 
 ### BaseCardParameters
 | Property | jsonPropertyName | Type | IsRequired | Description |
@@ -55,6 +55,16 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | - | - | - | - | - |
 | PrimaryText| primaryText | string | yes | primary text displayed in the basic card view |
 
+### BasicCardViewResponse 
+implements [ICardViewResponse](#ICardViewResponse)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
+| Data | data | [BasicCardParameters ](#BasicCardParameters) | yes | data needed to render the desired card view, please use the parameters class that matches the type of card view required |
+| OnCardSelection | onCardSelection | [IOnCardSelectionAction](#IOnCardSelectionAction) | no | action parameters for the action to be performed when the ACE is clicked on  |
+| CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
+| ViewId| viewId | string | yes | id associated with the card view |
+
 ### ConfirmationDialog
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
@@ -62,14 +72,13 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | Message | message| string | yes | message displayed in confirmation dialog |
 
 ### ExecuteAction 
-extends [SharepointAction](#SharepointAction)
+implements [IAction](#IAction)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Parameters | parameters | Dictionary<string, Object> (C#) <br> {[key: string]: unknown} {Node) | yes | overridden parameters property for Action.Execute |
 | Verb | verb | string | no | verb associated with this action |
 
-### ExternalLinkParameters
-implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
+### ExternalLinkActionParameters
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | IsTeamsDeepLink| isTeamsDeepLink| boolean | no | Indicates whether this is a Teams Deep Link |
@@ -87,25 +96,6 @@ implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionAct
 | Polite| "polite"
 | Assertive| "assertive"
 | Off| "off"
-
-### GetCardViewResponse
-implements [ISharePointViewResponse](#ISharePointViewResponse)
-| Property | jsonPropertyName | Type | IsRequired | Description |
-| - | - | - | - | - |
-| TemplateType| templateType | [GetCardViewResponse.CardViewTemplateType](#GetCardViewResponse.CardViewTemplateType) | yes, will default to basic card view if not specified | Determines whether the card view will be a Basic, Image, Primary Text, or Sign In Card View |
-| AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
-| Data | data | [ICardParameters](#ICardParameters) | yes | data needed to render the desired card view, please use the parameters class that matches the type of card view required |
-| OnCardSelection | onCardSelection | [SharepointAction](#SharepointAction) | no | action parameters for the action to be performed when the ACE is clicked on  |
-| CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
-| ViewId| viewId | string | yes | id associated with the card view |
-
-### GetCardViewResponse.CardViewTemplateType
-| Enum | Value | Description |
-| - | - | - |
-| BasicCardView | "Basic"
-| ImageCardView | "Image"
-| PrimaryTextCardView | "PrimaryText"
-| SignInCardView | "SignIn"
 
 ### GetLocationActionParameters 
 implements [ICardActionParameters](#ICardActionParameters)
@@ -129,7 +119,7 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | Template| template| AdaptiveCard | yes | template rendered for the quick view |
 | ViewId| viewId| string | yes | id associated with the given quick view |
 | Title | title| string | no, title displayed defaults to title property in [AceData](#AceData) | title displayed in the quick view header |
-| ExternalLink | externalLink | [ExternalLinkParameters](#ExternalLinkParameters) | no | external link for when the quick view is clicked on |
+| ExternalLink | externalLink | [ExternalLinkActionParameters](#ExternalLinkActionParameters) | no | external link for when the quick view is clicked on |
 | FocusParameters| focusParameters| [FocusParameters](#FocusParameters) | no | focus element parameters in the quick view |
 
 ### HandleActionResponse
@@ -145,28 +135,38 @@ implements [ISharePointViewResponse](#ISharePointViewResponse)
 | QuickView | "QuickView"| render a quick view
 | NoOp | "NoOp"| no operation needed
 
-### ICardActionParameters
+### IAction
 | Description | Implemented by
 | - | - |
-| Empty interface implemented by acceptable action parameter classes | [GetLocationActionParameters](#GetLocationActionParameters), [QuickViewParameters](#QuickViewParameters), [SelectMediaActionParameters](#SelectMediaActionParameters), [ShowLocationActionParameters](#ShowLocationActionParameters)|
+| Empty interface implemented by acceptable action classes | [ExecuteAction](#ExecuteAction), [ExternalLinkAction](#ExternalLinkAction), [GetLocationAction](#GetLocationAction), [QuickViewAction](#QuickViewAction), [SelectMediaAction](#SelectMediaAction), ShowLocationAction](#ShowLocationAction), [SubmitAction](#SubmitAction)|
 
-### ICardParameters
+### ICardViewResponse
 | Description | Implemented by
 | - | - |
-| Empty interface implemented by acceptable card parameter classes | [BasicCardParameters](#BasicCardParameters), [ImageCardParameters](#ImageCardParameters), [PrimaryTextCardParameters](#PrimaryTextCardParameters), [SignInCardParameters](#SignInCardParameters)|
+| Empty interface implemented by acceptable card view response classes | [ImageCardViewResponse](#ImageCardViewResponse), [BasicCardViewResponse ](#BasicCardViewResponse), [PrimaryTextCardViewResponse](#PrimaryTextCardViewResponse), [SignInCardViewResponse](#SignInCardViewResponse)|
 
 ### ImageCardParameters 
-extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
+extends [BaseCardParameters](#BaseCardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | PrimaryText| primaryText| string | yes | primary text to be displayed by the image card view |
 | ImageUrl| imageUrl| string | yes | url of the image to be displayed by the image card view |
 | ImageAltText| imageAltText| string | no | alt text of the image to be displayed by the image card view |
 
-### IOnCardSelectionActionParameters
+### ImageCardViewResponse 
+implements [ImageCardParameters ](#ImageCardParameters)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
+| Data | data | [BasicCardParameters ](#BasicCardParameters) | yes | data needed to render the desired card view, please use the parameters class that matches the type of card view required |
+| OnCardSelection | onCardSelection | [IOnCardSelectionAction](#IOnCardSelectionAction) | no | action parameters for the action to be performed when the ACE is clicked on  |
+| CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
+| ViewId| viewId | string | yes | id associated with the card view |
+
+### IOnCardSelectionAction
 | Description | Implemented by
 | - | - |
-| Empty interface implemented by action parameter classes that can be used for the onCardSelection event| [QuickViewParameters](#QuickViewParameters), [SelectMediaActionParameters](#SelectMediaActionParameters), [ShowLocationActionParameters](#ShowLocationActionParameters)|
+| Empty interface implemented by action parameter classes that can be used for the onCardSelection event| [QuickViewAction](#QuickViewAction), [SelectMediaAction](#SelectMediaAction), [ShowLocationAction](#ShowLocationAction), [GetLocationAction](#GetLocationAction)|, [ExternalLinkAction](#ExternalLinkAction)|, 
 
 ### IPropertyPaneFieldProperties
 | Description | Implemented by
@@ -186,7 +186,7 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 ### ISharePointViewResponse
 | Description | Implemented by
 | - | - |
-| Empty interface for view response classes | [GetCardViewResponse](#GetCardViewResponse), [GetQuickViewResponse](#GetQuickViewResponse)|
+| Empty interface for view response classes | [ICardViewResponse](#ICardViewResponse), [GetQuickViewResponse](#GetQuickViewResponse)|
 
 ### Location
 | Property | jsonPropertyName | Type | IsRequired | Description |
@@ -196,13 +196,22 @@ extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameter
 | Timestamp| timestamp| number| no | Timestamp |
 | Accuracy| accuracy| number| no | Accuracy of the location |
 
+### PrimaryTextCardViewResponse 
+implements [ICardViewResponse](#ICardViewResponse)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
+| Data | data | [PrimaryTextCardParameters](#PrimaryTextCardParameters) | yes | data needed to render the desired card view |
+| OnCardSelection | onCardSelection | [IOnCardSelectionAction](#IOnCardSelectionAction) | no | action parameters for the action to be performed when the ACE is clicked on  |
+| CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
+| ViewId| viewId | string | yes | id associated with the card view |
+
 ### PrimaryTextCardParameters 
-extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
+extends [BaseCardParameters](#BaseCardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | PrimaryText| primaryText| string | yes | primary text displayed for a primary text card view |
 | Description| description| string | yes | description displayed for a primary text card view |
-
 
 ### PropertyPaneCheckboxProperties 
 implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
@@ -401,14 +410,24 @@ implements [IPropertyPaneFieldProperties](#IPropertyPaneFieldProperties)
 | OnAriaLabel| onAriaLabel| string | no| text for screen-reader to announce when toggle is ON |
 | OffAriaLabel| offAriaLabel| string | no | text for screen-reader to announce when toggle is OFF |
 
-### QuickViewParameters
-implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
+### QuickViewAction
+implements [IAction](#IAction), [IOnCardSelectionAction](#IOnCardSelectionAction)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Parameters | parameters | [QuickViewActionParameters](#QuickViewActionParameters) | yes | parameters for given action|
+
+### QuickViewActionParameters
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | View| view| string | yes | view id of the desired quick view|
 
+### SelectMediaAction
+implements [IAction](#IAction), [IOnCardSelectionAction](#IOnCardSelectionAction)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| Parameters | parameters | [SelectMediaActionParameters](#SelectMediaActionParameters) | yes | parameters for given action|
+
 ### SelectMediaActionParameters
-implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | MediaType| mediaType| SelectMediaActionParameters.MediaType | yes | type of media to be selected |
@@ -435,39 +454,37 @@ implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionAct
 | CardView | "Card"| render a card view
 | NoOp | "NoOp"| no operation needed
 
-### SharepointAction
+### ShowLocationAction
+implements [IAction](#IAction), [IOnCardSelectionAction](#IOnCardSelectionAction)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
-| Type | type | [SharepointAction.ActionTypeOption](#SharepointAction.ActionTypeOption) | yes | Determines the type of action |
-| Parameters | parameters | [ICardActionParameters](#ICardActionParameters) | yes | Parameters needed to perform said action |
-
-### SharepointAction.ActionTypeOption
-| Enum | Value | Description |
-| - | - | - |
-| QuickView | 'QuickView' | this action opens the quick view
-| Submit | 'Submit' | action.submit 
-| ExternalLink | 'ExternalLink'  |this action opens an external link
-| SelectMedia | 'VivaAction.SelectMedia' | this action allows for selecting media for upload
-| GetLocation | 'VivaAction.GetLocation' | this action invokes a get location event
-| ShowLocation| 'VivaAction.ShowLocation'| this action invokes a show location event
-| Execute | 'Execute'| action.execute
+| Parameters | parameters | [ShowLocationActionParameters](#ShowLocationActionParameters) | yes | parameters for given action|
 
 ### ShowLocationActionParameters
-implements [ICardActionParameters](#ICardActionParameters), [IOnCardSelectionActionParameters](#IOnCardSelectionActionParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | LocationCoordinates| locationCoordinates| [Location](#Location) | no, defaults to current location | location to be shown by show location action |
 
 ### SignInCardParameters
-extends [BaseCardParameters](#BaseCardParameters) and implements [ICardParameters](#ICardParameters)
+extends [BaseCardParameters](#BaseCardParameters)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | PrimaryText| primaryText | string | yes | primary text displayed in the sign in card view |
 | Description| description| string | yes | description displayed in the sign in card view |
 | SignInButtonText| signInButtonText| string | yes | text displayed on the sign in button |
 
+### SignInCardViewResponse
+implements [ICardViewResponse](#ICardViewResponse)
+| Property | jsonPropertyName | Type | IsRequired | Description |
+| - | - | - | - | - |
+| AceData| aceData| [AceData](#AceData) | no | metadata associated with the ACE |
+| Data | data | [SignInCardParameters](#SignInCardParameters) | yes | data needed to render the desired card view, please use the parameters class that matches the type of card view required |
+| OnCardSelection | onCardSelection | [IOnCardSelectionAction](#IOnCardSelectionAction) | no | action parameters for the action to be performed when the ACE is clicked on  |
+| CardButtons | cardButtons| [[ActionButton](#ActionButton)] | no | button(s) to be rendered on the card. Please keep in mind, only one button may be displayed when the card is Medium sized, whereas two buttons may be displayed when it is Large sized |
+| ViewId| viewId | string | yes | id associated with the card view |
+
 ### SubmitAction
-extends [SharepointAction](#SharepointAction)
+implements [IAction](#IAction)
 | Property | jsonPropertyName | Type | IsRequired | Description |
 | - | - | - | - | - |
 | Parameters | parameters | Dictionary<string, Object> (C#) <br> {[key: string]: unknown} {Node) | yes | overridden parameters property for Action.Submit|
