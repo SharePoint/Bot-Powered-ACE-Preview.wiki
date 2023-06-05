@@ -23,7 +23,6 @@ npm install
 8. Open `manifest.json` in the latest version of Visual Studio Code and make the following changes:
 * Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**.  
 * Replace the `<<validDomain>>` with your ngrok domain.
-* Replace `{teamSiteDomain}` with your team site domain<br><br>
 
 
 ![manifest1](https://user-images.githubusercontent.com/52517294/232171489-141a8931-5833-4dd8-af3a-53b5f1f3d1e7.png)
