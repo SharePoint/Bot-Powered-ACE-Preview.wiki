@@ -80,7 +80,7 @@ The **Add a client secret** window appears.
 ![image](https://user-images.githubusercontent.com/46542683/216855121-61408e10-bb15-40e5-8def-3eb7153c8053.png)
 
 21. Select your bot from **Recent resources**.
-22. Select **Channels** in the left pane and select **Microsoft 365 Extensions (Preview)**
+22. Select **Channels** in the left pane and select **Microsoft 365**
 
 ![image](https://user-images.githubusercontent.com/46542683/216855489-d95b9cc5-90b0-4c78-9353-352466a86983.png)
 
