@@ -74,7 +74,7 @@ The **Add a client secret** window appears.
 
 ***
 
-**To add the Teams channel**<br />
+**To add the channel**<br />
 20. Select **Home**.
 
 ![image](https://user-images.githubusercontent.com/46542683/216855121-61408e10-bb15-40e5-8def-3eb7153c8053.png)
