@@ -2,7 +2,7 @@
 Ensure that you have the following available:
 * Visual Studio 
 * a developer tenant (provided as part of this private preview program)
-* ngrock
+* ngrok
 
 > *NOTE*
 > * After downloading ngrok, sign up and install [authtoken](https://ngrok.com/download).
