@@ -26,14 +26,13 @@ Let's quickly review what those methods are and how they get used by ACEs infras
 ```
 OnSharePointTaskGetCardViewAsync
 ```
-This method gets called when a card view is rendered. As a card may have multiple views, each view rendering calls this method. The code in the sample generates this output:
+This method gets called when a card view is rendered. As a card may have multiple views, each view rendering calls this method. The code in the sample generates this output:<br>
 ![image](https://user-images.githubusercontent.com/16929083/214687981-acca4699-ac44-4c5b-ba8c-3b5c0e866c87.png)
 
 ```
 OnSharePointTaskGetQuickViewAsync
 ```
-This method gets called when a quick view is rendered. As a card may have multiple quick views, each view rendering will call this method. The code in the sample generates this output:
-After doing this, you'll see your quick view renders as follows:
+This method gets called when a quick view is rendered. As a card may have multiple quick views, each view rendering will call this method. The code in the sample generates this output:<br>
 ![image](https://user-images.githubusercontent.com/16929083/214688029-c0e4176e-2b2b-4a99-ba64-30373671e2d2.png)<br />
 
 ```
@@ -51,7 +50,7 @@ You can find out more about this data, how it's rendered and the different card 
 To run the project:
 1. Go and fetch our bot builder framework NuGet package; to do this first click manage NuGet package from your solution explorer
 ![image](https://user-images.githubusercontent.com/46542683/231894383-5b8b4cf9-abd7-48e4-b103-4a316c7e9771.png)
-2. From there click the settings cog in the top right:
+2. From there click the settings cog in the top right:<br>
 ![image](https://user-images.githubusercontent.com/46542683/231894489-caa6e68c-a52b-48a8-9469-8538f5af5d62.png)
 3. Add a new package source that references the output packages from the cloned repository:
 ```
