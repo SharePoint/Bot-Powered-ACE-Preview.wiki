@@ -24,6 +24,10 @@ npm install
 * Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**.  
 * Replace the `<<validDomain>>` with your ngrok domain.
 
+> [!IMPORTANT]
+> We're currently working on the changes for the `dashboardCards` schema that will break existing Bot ACEs.
+> When the changes are rolled out, we will update the documentation and hands-on labs with the new `manifest.json` file.
+
 
 ![manifest1](https://user-images.githubusercontent.com/52517294/232171489-141a8931-5833-4dd8-af3a-53b5f1f3d1e7.png)
 ![manifest2](https://user-images.githubusercontent.com/52517294/232171498-5ee70706-e258-4f04-8503-fd7ae9604da5.png)
