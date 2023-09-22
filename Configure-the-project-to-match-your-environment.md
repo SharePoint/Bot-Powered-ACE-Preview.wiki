@@ -11,4 +11,8 @@
 * Replace the `<<validDomains>>` with your fully qualified domain name.
 * Replace all occurrences of `<<Microsoft-App-ID>>` with your bot's **Microsoft App ID**.
 
+> [!IMPORTANT] 
+> We're currently working on the changes for the dashboardCards schema that will break existing Bot ACEs. 
+> When the changes are rolled out, we will update the documentation and hands-on labs with the new manifest.json file.
+
 ![image](https://user-images.githubusercontent.com/46542683/216857387-c5395247-b0e9-4e67-ae37-30df6f415da1.png)
